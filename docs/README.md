@@ -5,6 +5,8 @@
 - [about.md](about.md) — що це за проєкт і в чому полягає експеримент
 - [plan.md](plan.md) — план робіт із чекбоксами
 - [data-model.md](data-model.md) — сутності, поля й зв'язки
+- [ideas.md](ideas.md) — ідеї на потім
+- [mockups/index.html](mockups/index.html) — макети всіх екранів (відкрити в браузері)
 
 ## Розробка
 
