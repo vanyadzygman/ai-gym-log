@@ -1,0 +1,8 @@
+@use 'fonts';
+@use 'tokens';
+@use 'base';
+@use 'components';
+@use 'screens';
+
+@include fonts.family('Sofia Sans', 'sofia-sans', 1 1000);
+@include fonts.family('Sofia Sans Extra Condensed', 'sofia-sans-extra-condensed', 1 1000);

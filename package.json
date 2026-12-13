@@ -1,0 +1,20 @@
+{
+  "name": "ai-gym-log",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "mockups": "node docs/mockups/render.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/sofia-sans": "^5.3.1",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^5.3.1",
+    "@playwright/test": "^1.66.0",
+    "sass": "^1.109.0"
+  }
+}
