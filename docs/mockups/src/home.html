@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Главная</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <p class="status">18:42</p>
+    <header class="title">
+      <h1>Gym Log</h1>
+      <a class="icon-button" href="settings.html" aria-label="Настройки">{{icon gear}}</a>
+    </header>
+    <main>
+      <section class="next">
+        {{cover bench}}
+        <div class="next__body">
+          <p>Следующая тренировка</p>
+          <h1>Понедельник</h1>
+          <p>8 упражнений</p>
+          <button class="button button--ink button--wide">Начать</button>
+        </div>
+      </section>
+      <h2 class="section">Выбрать другой день</h2>
+      <ul>
+        <li class="row" style="--day: var(--yellow)">
+          {{thumb rack}}
+          <div class="row__text">
+            <h2>Среда</h2>
+            <p>в прошлый раз 9 декабря</p>
+          </div>
+          <a class="icon-button" href="day-edit.html" aria-label="Открыть">{{icon right}}</a>
+        </li>
+        <li class="row" style="--day: var(--violet)">
+          {{thumb cable}}
+          <div class="row__text">
+            <h2>Пятница</h2>
+            <p>в прошлый раз 11 декабря</p>
+          </div>
+          <a class="icon-button" href="day-edit.html" aria-label="Открыть">{{icon right}}</a>
+        </li>
+      </ul>
+    </main>
+    {{nav home}}
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Программа</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <p class="status">18:42</p>
+    <header class="title"><h1>Программа</h1></header>
+    <main class="edit">
+      <ul>
+        <li class="row" style="--day: var(--mint)">
+          <button class="icon-button grip" aria-label="Переместить">{{icon grip}}</button>
+          {{thumb bench}}
+          <div class="row__text">
+            <h2>Понедельник</h2>
+            <p>8 упражнений</p>
+          </div>
+          <a class="icon-button" href="day-edit.html" aria-label="Открыть">{{icon right}}</a>
+        </li>
+        <li class="row" style="--day: var(--yellow)">
+          <button class="icon-button grip" aria-label="Переместить">{{icon grip}}</button>
+          {{thumb rack}}
+          <div class="row__text">
+            <h2>Среда</h2>
+            <p>8 упражнений</p>
+          </div>
+          <a class="icon-button" href="day-edit.html" aria-label="Открыть">{{icon right}}</a>
+        </li>
+        <li class="row" style="--day: var(--violet)">
+          <button class="icon-button grip" aria-label="Переместить">{{icon grip}}</button>
+          {{thumb cable}}
+          <div class="row__text">
+            <h2>Пятница</h2>
+            <p>8 упражнений</p>
+          </div>
+          <a class="icon-button" href="day-edit.html" aria-label="Открыть">{{icon right}}</a>
+        </li>
+      </ul>
+      <div class="add"><button class="button button--wide">{{icon plus}}Добавить день</button></div>
+      <p class="facts">Дни идут по кругу сверху вниз. Можно добавить ещё 4.</p>
+    </main>
+    {{nav program}}
+  </body>
+</html>

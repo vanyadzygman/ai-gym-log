@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Замена упражнения</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <p class="status">18:42</p>
+    <header>
+      <div class="title title--nested">
+        <button class="icon-button" aria-label="Свернуть тренировку">{{icon down 26}}</button>
+        <h1>Понедельник</h1>
+        <button class="text-button">Заметка</button>
+      </div>
+      <div class="progress">
+        <div class="progress__track"><div class="progress__fill" style="width: 37.5%"></div></div>
+        <p>3 из 8</p>
+      </div>
+    </header>
+    <main>
+      <ul>
+        <li class="row row--done">
+          {{plate done}}
+          <div class="row__text">
+            <h2>Жим штанги лёжа</h2>
+            <p>4 × 6–8</p>
+          </div>
+          <span class="row__weight">80 кг</span>
+          <button class="icon-button" aria-label="Развернуть">{{icon down 22}}</button>
+        </li>
+        <li class="row row--done">
+          {{plate done}}
+          <div class="row__text">
+            <h2>Тяга верхнего блока широким хватом</h2>
+            <p>4 × 8–10</p>
+          </div>
+          <span class="row__weight">60 кг</span>
+          <button class="icon-button" aria-label="Развернуть">{{icon down 22}}</button>
+        </li>
+        <li class="row row--skipped">
+          {{plate skipped}}
+          <div class="row__text">
+            <h2>Жим в Смите, скамья 30°</h2>
+            <p>Пропущено</p>
+          </div>
+          <button class="icon-button" aria-label="Развернуть">{{icon down 22}}</button>
+        </li>
+        <li class="row row--done">
+          {{plate done}}
+          <div class="row__text">
+            <h2>Тяга горизонтального блока к животу</h2>
+            <p>4 × 8–10</p>
+          </div>
+          <span class="row__weight">55 кг</span>
+          <button class="icon-button" aria-label="Развернуть">{{icon down 22}}</button>
+        </li>
+      </ul>
+    </main>
+    <div class="backdrop"></div>
+    <section class="sheet" role="dialog" aria-label="Замена упражнения">
+      <header class="sheet__title">
+        <div>
+          <h1>Чем заменить махи гантелями?</h1>
+          <p>Только в этой тренировке, программа не изменится</p>
+        </div>
+        <button class="icon-button" aria-label="Закрыть">{{icon close}}</button>
+      </header>
+      <div class="search">
+        {{icon search}}<input
+          type="search"
+          placeholder="Найти упражнение"
+          aria-label="Найти упражнение"
+        />
+      </div>
+      <h2 class="section">На те же мышцы</h2>
+      <ul>
+        <li class="row">
+          <div class="thumb">{{figure lateral-raise}}</div>
+          <div class="row__text">
+            <h2>Махи в кроссовере одной рукой</h2>
+            <p>Плечи. Блок</p>
+          </div>
+          <button class="text-button">Выбрать</button>
+        </li>
+        <li class="row">
+          <div class="thumb">{{figure lateral-raise}}</div>
+          <div class="row__text">
+            <h2>Разведения в тренажёре</h2>
+            <p>Плечи. Тренажёр</p>
+          </div>
+          <button class="text-button">Выбрать</button>
+        </li>
+        <li class="row">
+          <div class="thumb">{{figure shoulder-press}}</div>
+          <div class="row__text">
+            <h2>Жим гантелей сидя</h2>
+            <p>Плечи, трицепс. Гантели</p>
+          </div>
+          <button class="text-button">Выбрать</button>
+        </li>
+        <li class="row">
+          <div class="thumb">{{figure shoulder-press}}</div>
+          <div class="row__text">
+            <h2>Армейский жим</h2>
+            <p>Плечи, трицепс. Штанга</p>
+          </div>
+          <button class="text-button">Выбрать</button>
+        </li>
+      </ul>
+    </section>
+  </body>
+</html>

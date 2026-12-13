@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Календарь</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <p class="status">18:42</p>
+    <header class="title">
+      <h1>Декабрь 2026</h1>
+      <button class="icon-button" aria-label="Предыдущий месяц">{{icon left 26}}</button>
+      <button class="icon-button" aria-label="Следующий месяц">{{icon right 26}}</button>
+    </header>
+    <main>
+      <div class="month">
+        <span class="month__weekday">Пн</span>
+        <span class="month__weekday">Вт</span>
+        <span class="month__weekday">Ср</span>
+        <span class="month__weekday">Чт</span>
+        <span class="month__weekday">Пт</span>
+        <span class="month__weekday">Сб</span>
+        <span class="month__weekday">Вс</span>
+        <span></span>
+        <button><span>1</span></button>
+        <button class="trained" style="--day: var(--yellow)"><span>2</span></button>
+        <button><span>3</span></button>
+        <button class="trained" style="--day: var(--violet)"><span>4</span></button>
+        <button><span>5</span></button>
+        <button><span>6</span></button>
+        <button class="trained" style="--day: var(--mint)"><span>7</span></button>
+        <button><span>8</span></button>
+        <button class="trained" style="--day: var(--yellow)"><span>9</span></button>
+        <button><span>10</span></button>
+        <button class="trained selected" style="--day: var(--violet)"><span>11</span></button>
+        <button><span>12</span></button>
+        <button class="today"><span>13</span></button>
+        <button class="future"><span>14</span></button>
+        <button class="future"><span>15</span></button>
+        <button class="future"><span>16</span></button>
+        <button class="future"><span>17</span></button>
+        <button class="future"><span>18</span></button>
+        <button class="future"><span>19</span></button>
+        <button class="future"><span>20</span></button>
+        <button class="future"><span>21</span></button>
+        <button class="future"><span>22</span></button>
+        <button class="future"><span>23</span></button>
+        <button class="future"><span>24</span></button>
+        <button class="future"><span>25</span></button>
+        <button class="future"><span>26</span></button>
+        <button class="future"><span>27</span></button>
+        <button class="future"><span>28</span></button>
+        <button class="future"><span>29</span></button>
+        <button class="future"><span>30</span></button>
+        <button class="future"><span>31</span></button>
+      </div>
+      <ul class="day-keys">
+        <li style="--day: var(--mint)">Понедельник</li>
+        <li style="--day: var(--yellow)">Среда</li>
+        <li style="--day: var(--violet)">Пятница</li>
+      </ul>
+      <a class="summary" href="history-day.html" style="--day: var(--violet)">
+        {{thumb cable}}
+        <div class="summary__text">
+          <h2>Пятница, 11 декабря</h2>
+          <p>Выполнено 7 из 8</p>
+        </div>
+        <span class="icon-button">{{icon right}}</span>
+      </a>
+    </main>
+    {{nav calendar}}
+  </body>
+</html>

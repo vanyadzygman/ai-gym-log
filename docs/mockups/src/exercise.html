@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Жим штанги лёжа</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <p class="status">18:42</p>
+    <header class="title title--nested">
+      <a class="icon-button" href="library.html" aria-label="Назад">{{icon left 26}}</a>
+    </header>
+    <main class="exercise">
+      <div class="exercise__top">
+        {{figure bench-press}}
+        <div>
+          <p>в прошлый раз</p>
+          <p class="exercise__last">80 кг</p>
+          <p>11 декабря</p>
+        </div>
+      </div>
+      <h1>Жим штанги лёжа</h1>
+      <p>Штанга</p>
+      {{map chest triceps,front-delts}}
+      <ul class="legend">
+        <li>Грудь <span>основная работа</span></li>
+        <li>Трицепс, передняя дельта <span>помогают</span></li>
+      </ul>
+    </main>
+    {{nav library}}
+  </body>
+</html>

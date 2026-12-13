@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Вход</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <p class="status">18:42</p>
+    <main class="auth">
+      <svg
+        class="auth__logo"
+        viewBox="0 0 420 250"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <circle cx="210" cy="60" r="180" fill="var(--accent)" />
+        <circle
+          cx="210"
+          cy="60"
+          r="140"
+          fill="none"
+          stroke="var(--ink)"
+          stroke-opacity=".25"
+          stroke-width="8"
+        />
+        <path
+          d="m148 66 44 44 84-92"
+          fill="none"
+          stroke="var(--ink)"
+          stroke-width="30"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <h1>Gym Log</h1>
+      <form>
+        <label class="field"
+          ><span>Email</span><input type="email" value="alex@example.com"
+        /></label>
+        <label class="field"><span>Пароль</span><input type="password" value="password12" /></label>
+        <button class="button button--accent button--wide">Войти</button>
+      </form>
+      <a class="text-button" href="register.html">Создать аккаунт</a>
+    </main>
+  </body>
+</html>

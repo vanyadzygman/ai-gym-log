@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Тренировка</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <p class="status">18:42</p>
+    <header>
+      <div class="title title--nested">
+        <button class="icon-button" aria-label="Свернуть тренировку">{{icon down 26}}</button>
+        <h1>Понедельник</h1>
+        <button class="text-button">Заметка</button>
+      </div>
+      <div class="progress">
+        <div class="progress__track"><div class="progress__fill" style="width: 37.5%"></div></div>
+        <p>3 из 8</p>
+      </div>
+    </header>
+    <main>
+      <ul>
+        <li class="row row--done">
+          {{plate done}}
+          <div class="row__text">
+            <h2>Жим штанги лёжа</h2>
+            <p>4 × 6–8</p>
+          </div>
+          <span class="row__weight">80 кг</span>
+          <button class="icon-button" aria-label="Развернуть">{{icon down 22}}</button>
+        </li>
+        <li class="row row--done">
+          {{plate done}}
+          <div class="row__text">
+            <h2>Тяга верхнего блока широким хватом</h2>
+            <p>4 × 8–10</p>
+          </div>
+          <span class="row__weight">60 кг</span>
+          <button class="icon-button" aria-label="Развернуть">{{icon down 22}}</button>
+        </li>
+        <li class="row row--skipped">
+          {{plate skipped}}
+          <div class="row__text">
+            <h2>Жим в Смите, скамья 30°</h2>
+            <p>Пропущено</p>
+          </div>
+          <button class="icon-button" aria-label="Развернуть">{{icon down 22}}</button>
+        </li>
+        <li class="row row--done">
+          {{plate done}}
+          <div class="row__text">
+            <h2>Тяга горизонтального блока к животу</h2>
+            <p>4 × 8–10</p>
+          </div>
+          <span class="row__weight">55 кг</span>
+          <button class="icon-button" aria-label="Развернуть">{{icon down 22}}</button>
+        </li>
+        <li class="open">
+          <div class="row">
+            {{plate empty}}
+            <div class="row__text">
+              <h2>Махи гантелями в стороны</h2>
+              <p>4 × 12–15</p>
+            </div>
+            <button class="icon-button" aria-label="Свернуть">{{icon up 22}}</button>
+          </div>
+          <div class="open__body">
+            <label class="weight">
+              <span>Рабочий вес</span>
+              <span class="weight__field"
+                ><input value="10" inputmode="decimal" size="3" /><span>кг</span></span
+              >
+              <span>в прошлый раз: 8 кг</span>
+            </label>
+            {{figure lateral-raise}}
+          </div>
+          <div class="open__actions">
+            <button class="button button--day">{{icon clock 22}}Отдых 1:00</button>
+            <button class="button">{{icon swap 22}}Заменить</button>
+            <button class="button">{{icon skip 22}}Пропустить</button>
+          </div>
+        </li>
+        <li class="row">
+          {{plate empty}}
+          <div class="row__text">
+            <h2>Сгибание рук в блоке</h2>
+            <p>4 × 10–12</p>
+          </div>
+          <button class="icon-button" aria-label="Развернуть">{{icon down 22}}</button>
+        </li>
+        <li class="row">
+          {{plate empty}}
+          <div class="row__text">
+            <h2>Разгибание рук в блоке</h2>
+            <p>4 × 10–12</p>
+          </div>
+          <button class="icon-button" aria-label="Развернуть">{{icon down 22}}</button>
+        </li>
+        <li class="row">
+          {{plate empty}}
+          <div class="row__text">
+            <h2>Гиперэкстензия</h2>
+            <p>4 × 12–15</p>
+          </div>
+          <button class="icon-button" aria-label="Развернуть">{{icon down 22}}</button>
+        </li>
+      </ul>
+      <div class="finish">
+        <button class="button button--day button--wide">Завершить тренировку</button>
+      </div>
+    </main>
+    <section class="timer" aria-label="Отдых">
+      <div class="timer__left" style="width: 70%"></div>
+      <p class="timer__time">0:42</p>
+      <div class="timer__actions">
+        <button class="button">+15 с</button>
+        <button class="button">Пропустить</button>
+      </div>
+    </section>
+  </body>
+</html>

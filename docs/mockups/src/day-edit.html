@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Редактирование дня</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <p class="status">18:42</p>
+    <header class="title title--nested">
+      <a class="icon-button" href="program.html" aria-label="Назад">{{icon left 26}}</a>
+      <h1>Понедельник</h1>
+      <button class="icon-button" aria-label="Переименовать">{{icon pencil}}</button>
+      <button class="icon-button" aria-label="Удалить день">{{icon trash}}</button>
+    </header>
+    <main class="edit">
+      <div class="swatches">
+        <button style="--swatch: var(--mint)" aria-label="Мятный" aria-pressed="true"></button>
+        <button style="--swatch: var(--yellow)" aria-label="Жёлтый" aria-pressed="false"></button>
+        <button
+          style="--swatch: var(--violet)"
+          aria-label="Фиолетовый"
+          aria-pressed="false"
+        ></button>
+        <button
+          style="--swatch: var(--coral)"
+          aria-label="Коралловый"
+          aria-pressed="false"
+        ></button>
+        <button style="--swatch: var(--sky)" aria-label="Голубой" aria-pressed="false"></button>
+        <button style="--swatch: var(--pink)" aria-label="Розовый" aria-pressed="false"></button>
+        <button style="--swatch: var(--sand)" aria-label="Песочный" aria-pressed="false"></button>
+      </div>
+      <div class="covers">
+        <button aria-label="Обложка: скамья" aria-pressed="true">{{cover bench}}</button>
+        <button aria-label="Обложка: стойка" aria-pressed="false">{{cover rack}}</button>
+        <button aria-label="Обложка: блок" aria-pressed="false">{{cover cable}}</button>
+      </div>
+      <h2 class="section">8 упражнений</h2>
+      <ul>
+        <li class="row">
+          <button class="icon-button grip" aria-label="Переместить">{{icon grip}}</button>
+          <div class="row__text">
+            <h3>Жим штанги лёжа</h3>
+            <p>4 × 6–8, отдых 2:30</p>
+          </div>
+          <button class="icon-button" aria-label="Изменить">{{icon down 22}}</button>
+        </li>
+        <li class="open">
+          <div class="row">
+            <button class="icon-button grip" aria-label="Переместить">{{icon grip}}</button>
+            <div class="row__text"><h3>Тяга верхнего блока широким хватом</h3></div>
+            <button class="icon-button" aria-label="Свернуть">{{icon up 22}}</button>
+          </div>
+          <div class="edit__fields">
+            <label class="field"><span>Подсказка</span><input value="4 × 8–10" /></label>
+            <label class="field"
+              ><span>Отдых, секунд</span><input value="90" inputmode="numeric"
+            /></label>
+          </div>
+          <div class="open__actions">
+            <button class="text-button text-button--danger">Убрать из дня</button>
+          </div>
+        </li>
+        <li class="row">
+          <button class="icon-button grip" aria-label="Переместить">{{icon grip}}</button>
+          <div class="row__text">
+            <h3>Жим в Смите, скамья 30°</h3>
+            <p>4 × 8–10, отдых 2:00</p>
+          </div>
+          <button class="icon-button" aria-label="Изменить">{{icon down 22}}</button>
+        </li>
+        <li class="row">
+          <button class="icon-button grip" aria-label="Переместить">{{icon grip}}</button>
+          <div class="row__text">
+            <h3>Тяга горизонтального блока к животу</h3>
+            <p>4 × 8–10, отдых 1:30</p>
+          </div>
+          <button class="icon-button" aria-label="Изменить">{{icon down 22}}</button>
+        </li>
+        <li class="row">
+          <button class="icon-button grip" aria-label="Переместить">{{icon grip}}</button>
+          <div class="row__text">
+            <h3>Махи гантелями в стороны</h3>
+            <p>4 × 12–15, отдых 1:00</p>
+          </div>
+          <button class="icon-button" aria-label="Изменить">{{icon down 22}}</button>
+        </li>
+        <li class="row">
+          <button class="icon-button grip" aria-label="Переместить">{{icon grip}}</button>
+          <div class="row__text">
+            <h3>Сгибание рук в блоке</h3>
+            <p>4 × 10–12, отдых 1:00</p>
+          </div>
+          <button class="icon-button" aria-label="Изменить">{{icon down 22}}</button>
+        </li>
+        <li class="row">
+          <button class="icon-button grip" aria-label="Переместить">{{icon grip}}</button>
+          <div class="row__text">
+            <h3>Разгибание рук в блоке</h3>
+            <p>4 × 10–12, отдых 1:00</p>
+          </div>
+          <button class="icon-button" aria-label="Изменить">{{icon down 22}}</button>
+        </li>
+        <li class="row">
+          <button class="icon-button grip" aria-label="Переместить">{{icon grip}}</button>
+          <div class="row__text">
+            <h3>Гиперэкстензия</h3>
+            <p>4 × 12–15, отдых 1:00</p>
+          </div>
+          <button class="icon-button" aria-label="Изменить">{{icon down 22}}</button>
+        </li>
+      </ul>
+      <div class="add">
+        <button class="button button--accent button--wide">{{icon plus}}Добавить упражнение</button>
+      </div>
+    </main>
+    {{nav program}}
+  </body>
+</html>

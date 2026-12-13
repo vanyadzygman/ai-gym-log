@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Статистика</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <p class="status">18:42</p>
+    <header class="title">
+      <h1>Статистика</h1>
+      <a class="icon-button" href="settings.html" aria-label="Настройки">{{icon gear}}</a>
+    </header>
+    <main>
+      <section class="streak">
+        <p class="streak__value">
+          <strong>6</strong><span>недель подряд<br />цель выполнена</span>
+        </p>
+        <ul class="weeks" aria-label="Тренировки по неделям">
+          <li><i class="on"></i><i class="on"></i><i class="on"></i><span>19.10</span></li>
+          <li><i></i><i class="on"></i><i class="on"></i><span>26.10</span></li>
+          <li><i class="on"></i><i class="on"></i><i class="on"></i><span>2.11</span></li>
+          <li><i class="on"></i><i class="on"></i><i class="on"></i><span>9.11</span></li>
+          <li><i class="on"></i><i class="on"></i><i class="on"></i><span>16.11</span></li>
+          <li><i class="on"></i><i class="on"></i><i class="on"></i><span>23.11</span></li>
+          <li><i class="on"></i><i class="on"></i><i class="on"></i><span>30.11</span></li>
+          <li><i class="on"></i><i class="on"></i><i class="on"></i><span>7.12</span></li>
+        </ul>
+        <p>Цель: 3 тренировки в неделю</p>
+      </section>
+      <section class="totals">
+        <div><strong>5</strong>тренировок в декабре</div>
+        <div><strong>38</strong>тренировок за всё время</div>
+      </section>
+    </main>
+    {{nav stats}}
+  </body>
+</html>

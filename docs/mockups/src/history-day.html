@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>История дня</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body style="--day: var(--violet)">
+    <p class="status">18:42</p>
+    <header class="title title--nested">
+      <a class="icon-button" href="calendar.html" aria-label="Назад">{{icon left 26}}</a>
+      <h1>11 декабря</h1>
+    </header>
+    <p class="facts">Пятница. Выполнено 7 из 8 за 1 ч 12 мин</p>
+    <main class="history">
+      <ul>
+        <li class="row">
+          {{plate done}}
+          <div class="row__text">
+            <h2>Жим штанги лёжа</h2>
+            <p>4 × 6–8</p>
+          </div>
+          <span class="row__weight">80 кг</span>
+        </li>
+        <li class="row">
+          {{plate done}}
+          <div class="row__text">
+            <h2>Тяга верхнего блока узким хватом</h2>
+            <p>4 × 8–10</p>
+          </div>
+          <span class="row__weight">65 кг</span>
+        </li>
+        <li class="row">
+          {{plate done}}
+          <div class="row__text">
+            <h2>Жим в Смите, скамья 30°</h2>
+            <p>4 × 8–10</p>
+          </div>
+          <span class="row__weight">60 кг</span>
+        </li>
+        <li class="row">
+          {{plate done}}
+          <div class="row__text">
+            <h2>Тяга горизонтального блока к животу</h2>
+            <p>4 × 8–10</p>
+          </div>
+          <span class="row__weight">55 кг</span>
+        </li>
+        <li class="row">
+          {{plate done}}
+          <div class="row__text">
+            <h2>Обратные разведения в тренажёре</h2>
+            <p>4 × 12–15</p>
+          </div>
+          <span class="row__weight">35 кг</span>
+        </li>
+        <li class="row">
+          {{plate done}}
+          <div class="row__text">
+            <h2>Молотки</h2>
+            <p>Вместо «Сгибание рук в блоке»</p>
+          </div>
+          <span class="row__weight">14 кг</span>
+        </li>
+        <li class="row">
+          {{plate done}}
+          <div class="row__text">
+            <h2>Разгибание рук в блоке</h2>
+            <p>4 × 10–12</p>
+          </div>
+          <span class="row__weight">25 кг</span>
+        </li>
+        <li class="row">
+          {{plate skipped}}
+          <div class="row__text">
+            <h2>Гиперэкстензия</h2>
+            <p>Пропущено</p>
+          </div>
+        </li>
+      </ul>
+      <section class="note">
+        <h2>Заметка</h2>
+        <p>Плечо немного тянуло, в Смите снизил вес.</p>
+      </section>
+    </main>
+    {{nav calendar}}
+  </body>
+</html>

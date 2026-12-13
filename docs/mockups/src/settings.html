@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Настройки</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <p class="status">18:42</p>
+    <header class="title title--nested">
+      <a class="icon-button" href="stats.html" aria-label="Назад">{{icon left 26}}</a>
+      <h1>Настройки</h1>
+    </header>
+    <main class="settings">
+      <section>
+        <h2>Тема</h2>
+        <div class="segments">
+          <button aria-pressed="true">Тёмная</button>
+          <button aria-pressed="false">Светлая</button>
+          <button aria-pressed="false">Как в системе</button>
+        </div>
+      </section>
+      <section>
+        <h2>Цель на неделю</h2>
+        <div class="stepper">
+          <button aria-label="Меньше">{{icon minus}}</button>
+          <strong>3</strong>
+          <button aria-label="Больше">{{icon plus}}</button>
+          <span>тренировки</span>
+        </div>
+        <p>По этой цели считается серия недель.</p>
+      </section>
+      <section>
+        <h2>Аккаунт</h2>
+        <p>alex@example.com</p>
+        <button class="button">Выйти</button>
+      </section>
+    </main>
+    {{nav stats}}
+  </body>
+</html>

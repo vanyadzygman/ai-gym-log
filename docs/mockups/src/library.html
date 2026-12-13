@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Упражнения</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <p class="status">18:42</p>
+    <header class="title">
+      <h1>Упражнения</h1>
+      <button class="text-button">{{icon plus}}Своё</button>
+    </header>
+    <main>
+      <div class="search">
+        {{icon search}}<input
+          type="search"
+          placeholder="Найти упражнение"
+          aria-label="Найти упражнение"
+        />
+      </div>
+      <div class="chips" role="group" aria-label="Группа мышц">
+        <button aria-pressed="true">Все</button>
+        <button aria-pressed="false">Грудь</button>
+        <button aria-pressed="false">Спина</button>
+        <button aria-pressed="false">Плечи</button>
+        <button aria-pressed="false">Руки</button>
+        <button aria-pressed="false">Ноги</button>
+      </div>
+      <ul>
+        <li class="row">
+          <div class="thumb">{{figure shoulder-press}}</div>
+          <div class="row__text">
+            <h2>Жим гантелей сидя</h2>
+            <p>Плечи, трицепс. Гантели</p>
+          </div>
+          <a class="icon-button" href="exercise.html" aria-label="Открыть">{{icon right}}</a>
+        </li>
+        <li class="row">
+          <div class="thumb">{{figure bench-press}}</div>
+          <div class="row__text">
+            <h2>Жим штанги лёжа</h2>
+            <p>Грудь, трицепс. Штанга</p>
+          </div>
+          <a class="icon-button" href="exercise.html" aria-label="Открыть">{{icon right}}</a>
+        </li>
+        <li class="row">
+          <div class="thumb">{{figure lateral-raise}}</div>
+          <div class="row__text">
+            <h2>Махи гантелями в стороны</h2>
+            <p>Плечи. Гантели</p>
+          </div>
+          <a class="icon-button" href="exercise.html" aria-label="Открыть">{{icon right}}</a>
+        </li>
+        <li class="row">
+          <div class="thumb">{{figure squat}}</div>
+          <div class="row__text">
+            <h2>Приседания со штангой</h2>
+            <p>Ноги, ягодицы. Штанга</p>
+          </div>
+          <a class="icon-button" href="exercise.html" aria-label="Открыть">{{icon right}}</a>
+        </li>
+        <li class="row">
+          <div class="thumb">{{figure pulldown}}</div>
+          <div class="row__text">
+            <h2>Тяга верхнего блока узким хватом</h2>
+            <p>Спина, бицепс. Блок</p>
+          </div>
+          <a class="icon-button" href="exercise.html" aria-label="Открыть">{{icon right}}</a>
+        </li>
+        <li class="row">
+          <div class="thumb">{{figure pulldown}}</div>
+          <div class="row__text">
+            <h2>Тяга верхнего блока широким хватом</h2>
+            <p>Спина, бицепс. Блок</p>
+          </div>
+          <a class="icon-button" href="exercise.html" aria-label="Открыть">{{icon right}}</a>
+        </li>
+        <li class="row">
+          <div class="thumb">{{figure row}}</div>
+          <div class="row__text">
+            <h2>Тяга горизонтального блока к животу</h2>
+            <p>Спина, бицепс. Блок</p>
+          </div>
+          <a class="icon-button" href="exercise.html" aria-label="Открыть">{{icon right}}</a>
+        </li>
+      </ul>
+    </main>
+    {{nav library}}
+  </body>
+</html>
