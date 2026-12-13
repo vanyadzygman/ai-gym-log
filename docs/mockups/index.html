@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Макети Gym Log</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 32px;
+        background: #d9dde0;
+        color: #1c2225;
+        font:
+          16px/1.45 system-ui,
+          sans-serif;
+      }
+      h1 {
+        margin: 0 0 4px;
+      }
+      h2 {
+        margin: 40px 0 16px;
+      }
+      p {
+        max-width: 70ch;
+        margin: 0;
+      }
+      .screens {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 28px;
+      }
+      figure {
+        width: min(300px, 100%);
+        margin: 0;
+      }
+      img {
+        display: block;
+        width: 100%;
+        border-radius: 24px;
+      }
+      figcaption {
+        margin-top: 10px;
+        font-weight: 600;
+      }
+      .wide {
+        width: min(1100px, 100%);
+      }
+      .wide img {
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Макети Gym Log</h1>
+    <p>
+      Розмір екрана 390×844. Натисніть на зображення, щоб відкрити його повністю. Сторінки-джерела
+      лежать у <code>src/</code>, PNG створює команда <code>pnpm mockups</code>.
+    </p>
+
+    <h2>Вхід</h2>
+    <div class="screens">
+      <figure>
+        <a href="login.png"><img src="login.png" alt="Екран входу" /></a>
+        <figcaption>Вхід</figcaption>
+      </figure>
+      <figure>
+        <a href="register.png"><img src="register.png" alt="Екран реєстрації" /></a>
+        <figcaption>Реєстрація з помилкою в паролі</figcaption>
+      </figure>
+    </div>
+
+    <h2>Тренування</h2>
+    <div class="screens">
+      <figure>
+        <a href="home.png"><img src="home.png" alt="Головний екран" /></a>
+        <figcaption>Головний: наступне тренування</figcaption>
+      </figure>
+      <figure>
+        <a href="workout.png"><img src="workout.png" alt="Тренування в процесі" /></a>
+        <figcaption>Тренування: розгорнута вправа, пропущена вправа, відпочинок</figcaption>
+      </figure>
+      <figure>
+        <a href="replace.png"><img src="replace.png" alt="Заміна вправи" /></a>
+        <figcaption>Заміна вправи лише в цьому тренуванні</figcaption>
+      </figure>
+    </div>
+
+    <h2>Програма й вправи</h2>
+    <div class="screens">
+      <figure>
+        <a href="program.png"><img src="program.png" alt="Список днів програми" /></a>
+        <figcaption>Програма: дні та їхній порядок</figcaption>
+      </figure>
+      <figure>
+        <a href="day-edit.png"><img src="day-edit.png" alt="Редагування дня" /></a>
+        <figcaption>Редагування дня</figcaption>
+      </figure>
+      <figure>
+        <a href="library.png"><img src="library.png" alt="Бібліотека вправ" /></a>
+        <figcaption>Бібліотека вправ</figcaption>
+      </figure>
+      <figure>
+        <a href="exercise.png"><img src="exercise.png" alt="Картка вправи" /></a>
+        <figcaption>Картка вправи зі схемою м'язів</figcaption>
+      </figure>
+    </div>
+
+    <h2>Історія й налаштування</h2>
+    <div class="screens">
+      <figure>
+        <a href="calendar.png"><img src="calendar.png" alt="Календар" /></a>
+        <figcaption>Календар</figcaption>
+      </figure>
+      <figure>
+        <a href="history-day.png"><img src="history-day.png" alt="Історія дня" /></a>
+        <figcaption>Історія одного дня</figcaption>
+      </figure>
+      <figure>
+        <a href="stats.png"><img src="stats.png" alt="Статистика" /></a>
+        <figcaption>Статистика</figcaption>
+      </figure>
+      <figure>
+        <a href="settings.png"><img src="settings.png" alt="Налаштування" /></a>
+        <figcaption>Налаштування</figcaption>
+      </figure>
+    </div>
+
+    <h2>Світла тема</h2>
+    <div class="screens">
+      <figure>
+        <a href="home-light.png"><img src="home-light.png" alt="Головний екран, світла тема" /></a>
+        <figcaption>Головний</figcaption>
+      </figure>
+      <figure>
+        <a href="workout-light.png"
+          ><img src="workout-light.png" alt="Тренування, світла тема"
+        /></a>
+        <figcaption>Тренування</figcaption>
+      </figure>
+    </div>
+
+    <h2>Чернетки: як обирали стиль</h2>
+    <div class="screens">
+      <figure>
+        <a href="drafts/variant-a-workout.png"
+          ><img src="drafts/variant-a-workout.png" alt="Варіант A"
+        /></a>
+        <figcaption>Варіант A «Блины»</figcaption>
+      </figure>
+      <figure>
+        <a href="drafts/variant-b-workout.png"
+          ><img src="drafts/variant-b-workout.png" alt="Варіант B"
+        /></a>
+        <figcaption>Варіант B «Спортзал»</figcaption>
+      </figure>
+      <figure class="wide">
+        <a href="drafts/palettes.png"><img src="drafts/palettes.png" alt="Чотири палітри" /></a>
+        <figcaption>Гібрид A і B у чотирьох палітрах, обрано третю</figcaption>
+      </figure>
+    </div>
+  </body>
+</html>
