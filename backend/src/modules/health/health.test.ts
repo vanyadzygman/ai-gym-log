@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest';
-import { buildApp } from '../../app';
+import { createTestApp } from '../../test/helpers';
 
 it('GET /api/health answers ok', async () => {
-  const app = buildApp({ logger: false });
+  const app = createTestApp();
   const response = await app.inject('/api/health');
 
   expect(response.statusCode).toBe(200);

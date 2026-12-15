@@ -1,12 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { z } from 'zod';
-import { buildApp, type App } from '../app';
+import type { App } from '../app';
+import { createTestApp } from '../test/helpers';
 
 describe('error handler', () => {
   let app: App;
 
   beforeEach(() => {
-    app = buildApp({ logger: false });
+    app = createTestApp();
     app.post(
       '/echo',
       { schema: { body: z.object({ name: z.string() }) } },

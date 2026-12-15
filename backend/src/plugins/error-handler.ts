@@ -1,6 +1,7 @@
 import type { ErrorResponse } from '@gym-log/shared';
 import type { FastifyError, FastifyInstance } from 'fastify';
 import { ZodError } from 'zod';
+import { AppError } from '../lib/app-error';
 
 const body = (code: string, message: string): ErrorResponse => ({ error: { code, message } });
 
@@ -15,6 +16,16 @@ export function registerErrorHandler(app: FastifyInstance) {
     if (error instanceof ZodError && error.validationContext) {
       request.log.info({ err: error }, 'invalid request');
       return reply.status(400).send(body('VALIDATION_ERROR', 'Проверьте введённые данные'));
+    }
+
+    if (error instanceof AppError) {
+      return reply.status(error.statusCode).send(body(error.code, error.message));
+    }
+
+    if (error.statusCode === 429) {
+      return reply
+        .status(429)
+        .send(body('TOO_MANY_REQUESTS', 'Слишком много попыток. Подождите минуту'));
     }
 
     if (error.statusCode && error.statusCode < 500) {

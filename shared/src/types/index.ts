@@ -1,4 +1,5 @@
 import type { z } from 'zod';
+import type { credentialsSchema, userSchema } from '../schemas/auth';
 import type {
   dayColorSchema,
   dayCoverSchema,
@@ -8,6 +9,9 @@ import type {
 } from '../schemas/common';
 import type { errorResponseSchema } from '../schemas/error';
 import type { healthResponseSchema } from '../schemas/health';
+
+export type Credentials = z.infer<typeof credentialsSchema>;
+export type User = z.infer<typeof userSchema>;
 
 export type Theme = z.infer<typeof themeSchema>;
 export type Muscle = z.infer<typeof muscleSchema>;

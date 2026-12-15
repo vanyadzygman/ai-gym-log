@@ -1,23 +1,47 @@
-import Fastify, { type FastifyServerOptions } from 'fastify';
+import rateLimit from '@fastify/rate-limit';
+import Fastify from 'fastify';
+import type { Env } from './config/env';
+import { createPrisma, type PrismaClient } from './lib/prisma';
 import {
   serializerCompiler,
   validatorCompiler,
   type ZodTypeProvider,
 } from './lib/zod-type-provider';
+import { authRoutes } from './modules/auth/auth.routes';
 import { healthRoutes } from './modules/health/health.routes';
+import { registerAuth } from './plugins/auth';
 import { registerErrorHandler } from './plugins/error-handler';
 
+declare module 'fastify' {
+  interface FastifyInstance {
+    prisma: PrismaClient;
+  }
+}
+
 /** Builds the application without starting a server, so tests can call it through inject(). */
-export function buildApp(options: Pick<FastifyServerOptions, 'logger'> = {}) {
-  const app = Fastify(options).withTypeProvider<ZodTypeProvider>();
+export function buildApp(env: Env) {
+  const app = Fastify({
+    logger: {
+      level: env.LOG_LEVEL,
+      ...(env.NODE_ENV === 'development' && { transport: { target: 'pino-pretty' } }),
+    },
+  }).withTypeProvider<ZodTypeProvider>();
 
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);
   registerErrorHandler(app);
 
+  const prisma = createPrisma(env.DATABASE_URL);
+  app.decorate('prisma', prisma);
+  app.addHook('onClose', () => prisma.$disconnect());
+
+  registerAuth(app, env);
+  app.register(rateLimit, { global: false });
+
   app.register(
     (api, _options, done) => {
       healthRoutes(api);
+      authRoutes(api, env);
       done();
     },
     { prefix: '/api' },
