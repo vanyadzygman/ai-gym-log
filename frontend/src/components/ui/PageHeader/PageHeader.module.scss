@@ -1,0 +1,28 @@
+@use '../../../styles/mixins' as *;
+
+.header {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+
+  h1 {
+    @include display(40px);
+
+    flex: 1;
+    min-width: 0;
+
+    &:first-child {
+      padding-left: 12px;
+    }
+  }
+}
+
+.action {
+  @include tap-target;
+
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--muted);
+}

@@ -1,0 +1,83 @@
+// Design tokens from the approved mockups (docs/mockups/src/_tokens.scss).
+// Dark is the default theme, the light one only overrides what differs.
+
+@mixin light-theme {
+  color-scheme: light;
+
+  --base: #edf1ef;
+  --raised: #fff;
+  --field: #e0e7e4;
+  --nav: #fff;
+  --nav-active: #1c2225;
+  --outline: #75858d;
+  --muted: #53626a;
+  --text: #1c2225;
+  --accent: #23b985;
+  --danger: #b3321c;
+  --quiet: rgb(28 34 37 / 9%);
+
+  --mint: #35c994;
+  --yellow: #f5bd2f;
+  --violet: #9a89f7;
+
+  --timer: #262d31;
+  --timer-text: #f5f6f4;
+
+  --figure-bg: #5d6b72;
+}
+
+:root {
+  color-scheme: dark;
+
+  --base: #262d31;
+  --raised: #364046;
+  --field: #1c2225;
+  --nav: #1c2225;
+  --nav-active: #4ad6a4;
+  --outline: #82929a;
+  --muted: #abb9c0;
+  --text: #f5f6f4;
+  --ink: #1c2225;
+  --on-ink: #f5f6f4;
+  --accent: #4ad6a4;
+  --danger: #ff9b8a;
+  --quiet: rgb(255 255 255 / 12%);
+
+  // Colours of program days. The calendar uses them too.
+  --mint: #4ad6a4;
+  --yellow: #ffd15c;
+  --violet: #ac9eff;
+  --coral: #ff9478;
+  --sky: #74caf2;
+  --pink: #f59ac4;
+  --sand: #d9c3a0;
+
+  --day: var(--accent);
+  --on-day: var(--ink);
+
+  --timer: #edf6f1;
+  --timer-text: #1c2225;
+
+  --figure: #f5f6f4;
+  --figure-bg: #525f66;
+
+  --font-text: 'Sofia Sans Variable', sans-serif;
+  --font-display: 'Sofia Sans Extra Condensed Variable', sans-serif;
+
+  --radius-s: 12px;
+  --radius-m: 14px;
+  --radius-l: 18px;
+
+  --column: 480px;
+  --nav-height: 64px;
+}
+
+[data-theme='light'] {
+  @include light-theme;
+}
+
+@media (prefers-color-scheme: light) {
+  [data-theme='system'] {
+    @include light-theme;
+  }
+}

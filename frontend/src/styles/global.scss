@@ -1,0 +1,24 @@
+@use 'reset';
+@use 'tokens';
+
+body {
+  min-height: 100dvh;
+  background: var(--base);
+  color: var(--text);
+  font: 400 16px/1.3 var(--font-text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

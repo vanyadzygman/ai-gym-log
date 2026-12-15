@@ -1,0 +1,27 @@
+.field {
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  input {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    border-radius: var(--radius-s);
+    background: var(--field);
+    font-size: 17px;
+
+    &[aria-invalid='true'] {
+      box-shadow: inset 0 0 0 2px var(--danger);
+    }
+  }
+}
+
+.error {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--danger);
+}

@@ -1,0 +1,20 @@
+// Condensed display type for titles and numbers.
+@mixin display($size, $weight: 800, $line-height: 1) {
+  font: #{$weight} #{$size}/#{$line-height} var(--font-display);
+}
+
+// Smallest comfortable size for a finger.
+@mixin tap-target($size: 44px) {
+  min-width: $size;
+  min-height: $size;
+}
+
+// Elements pinned to the bottom edge stay inside the centred column on wide screens.
+@mixin pinned-to-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  width: 100%;
+  max-width: var(--column);
+  translate: -50% 0;
+}

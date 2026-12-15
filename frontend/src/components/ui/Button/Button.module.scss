@@ -1,0 +1,44 @@
+@use '../../../styles/mixins' as *;
+
+.button {
+  @include tap-target(48px);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 18px;
+  border-radius: var(--radius-m);
+  font-weight: 650;
+  white-space: nowrap;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.quiet {
+  background: var(--quiet);
+}
+
+.accent {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.day {
+  background: var(--day);
+  color: var(--on-day);
+}
+
+.ink {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.wide {
+  width: 100%;
+  min-height: 54px;
+  font-size: 18px;
+}
