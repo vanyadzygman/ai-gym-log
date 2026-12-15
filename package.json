@@ -9,6 +9,7 @@
     "node": ">=24"
   },
   "scripts": {
+    "dev": "docker compose up --build",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
