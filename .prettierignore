@@ -1,0 +1,13 @@
+node_modules
+dist
+coverage
+playwright-report
+test-results
+pnpm-lock.yaml
+
+# kept exactly as the owner wrote it
+docs/ai/initial-prompt.md
+
+# generated Prisma migrations
+backend/prisma/migrations
+docs/mockups/build
