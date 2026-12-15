@@ -1,0 +1,176 @@
+// Entities and their relations are described in docs/data-model.md.
+
+generator client {
+  provider        = "prisma-client"
+  output          = "../generated/prisma"
+  previewFeatures = ["partialIndexes"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Theme {
+  dark
+  light
+  system
+}
+
+enum Muscle {
+  chest
+  frontDelts
+  sideDelts
+  rearDelts
+  biceps
+  triceps
+  forearms
+  traps
+  lats
+  lowerBack
+  abs
+  obliques
+  glutes
+  quads
+  hamstrings
+  adductors
+  abductors
+  calves
+}
+
+enum Equipment {
+  barbell
+  dumbbell
+  machine
+  smith
+  cable
+  bodyweight
+  cardio
+  other
+}
+
+enum DayColor {
+  mint
+  yellow
+  violet
+  coral
+  sky
+  pink
+  sand
+}
+
+enum DayCover {
+  bench
+  rack
+  cable
+}
+
+enum SessionExerciseStatus {
+  pending
+  done
+  skipped
+}
+
+model User {
+  id           String   @id @default(uuid(7)) @db.Uuid
+  email        String   @unique
+  passwordHash String
+  theme        Theme    @default(dark)
+  weeklyGoal   Int      @default(3)
+  createdAt    DateTime @default(now()) @db.Timestamptz
+
+  exercises Exercise[]
+  days      WorkoutDay[]
+  sessions  WorkoutSession[]
+}
+
+/// System exercises have a slug and no owner, the user's own ones are the opposite.
+model Exercise {
+  id               String    @id @default(uuid(7)) @db.Uuid
+  ownerId          String?   @db.Uuid
+  slug             String?   @unique
+  name             String
+  primaryMuscles   Muscle[]
+  secondaryMuscles Muscle[]
+  equipment        Equipment
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+
+  owner            User?             @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  dayExercises     DayExercise[]
+  sessionExercises SessionExercise[]
+
+  @@index([ownerId])
+}
+
+model WorkoutDay {
+  id       String   @id @default(uuid(7)) @db.Uuid
+  userId   String   @db.Uuid
+  position Int
+  name     String
+  color    DayColor
+  cover    DayCover
+
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exercises DayExercise[]
+  sessions  WorkoutSession[]
+
+  @@index([userId, position])
+}
+
+model DayExercise {
+  id          String @id @default(uuid(7)) @db.Uuid
+  dayId       String @db.Uuid
+  exerciseId  String @db.Uuid
+  position    Int
+  hint        String
+  restSeconds Int    @default(90)
+
+  day      WorkoutDay @relation(fields: [dayId], references: [id], onDelete: Cascade)
+  exercise Exercise   @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+
+  @@index([dayId, position])
+  @@index([exerciseId])
+}
+
+/// A snapshot of the day: later changes of the program do not affect it.
+model WorkoutSession {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  userId     String    @db.Uuid
+  dayId      String?   @db.Uuid
+  dayName    String
+  dayColor   DayColor
+  dayCover   DayCover
+  /// Local date of the user, sent by the client.
+  date       DateTime  @db.Date
+  startedAt  DateTime  @default(now()) @db.Timestamptz
+  finishedAt DateTime? @db.Timestamptz
+  note       String?
+
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  day       WorkoutDay?       @relation(fields: [dayId], references: [id], onDelete: SetNull)
+  exercises SessionExercise[]
+
+  // Only one workout can be in progress at a time.
+  @@unique([userId], where: { finishedAt: null }, map: "WorkoutSession_userId_unfinished_key")
+  @@index([userId, date])
+  @@index([dayId])
+}
+
+model SessionExercise {
+  id           String                @id @default(uuid(7)) @db.Uuid
+  sessionId    String                @db.Uuid
+  exerciseId   String                @db.Uuid
+  position     Int
+  name         String
+  hint         String
+  restSeconds  Int
+  status       SessionExerciseStatus @default(pending)
+  weightKg     Decimal?              @db.Decimal(6, 2)
+  /// Name of the planned exercise when it was replaced in this workout only.
+  replacedName String?
+
+  session  WorkoutSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  exercise Exercise       @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId, position])
+  @@index([exerciseId])
+}

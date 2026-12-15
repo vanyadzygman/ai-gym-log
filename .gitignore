@@ -8,6 +8,9 @@ build/
 *.tsbuildinfo
 .vercel/
 
+# generated Prisma client
+backend/generated/
+
 # environment (only .env.example is committed)
 .env
 .env.*

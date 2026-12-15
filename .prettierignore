@@ -10,4 +10,5 @@ docs/ai/initial-prompt.md
 
 # generated Prisma migrations
 backend/prisma/migrations
+backend/generated
 docs/mockups/build
