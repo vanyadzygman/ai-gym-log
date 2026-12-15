@@ -6,7 +6,24 @@
 
 ## Статус
 
-Проєкт на старті: готується план і макети. Поточний прогрес — у [docs/plan.md](docs/plan.md).
+У розробці: затверджено [макети](docs/mockups/index.html), готовий каркас проєкту. Поточний прогрес — у [docs/plan.md](docs/plan.md).
+
+| Головна                                          | Тренування                                    | Календар                                      |
+| ------------------------------------------------ | --------------------------------------------- | --------------------------------------------- |
+| ![Макет головного екрана](docs/mockups/home.png) | ![Макет тренування](docs/mockups/workout.png) | ![Макет календаря](docs/mockups/calendar.png) |
+
+## Швидкий старт
+
+Потрібні Node.js 24, pnpm 10 і запущений Docker Desktop. На Windows команди виконуються в Git Bash.
+
+```bash
+git clone https://github.com/vanyadzygman/ai-gym-log.git
+cd ai-gym-log
+./scripts/setup.sh
+./scripts/dev.sh
+```
+
+Застосунок відкриється на http://localhost:5173. Подробиці та часті проблеми — у [docs/development.md](docs/development.md).
 
 ## Документація
 

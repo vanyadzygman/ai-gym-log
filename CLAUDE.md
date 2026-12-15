@@ -17,7 +17,7 @@
 - Кожен компонент — у власній папці: `Button/Button.tsx`, `Button.module.scss`, `Button.test.tsx`, `index.ts`
 - У бекенді маршрути (`*.routes.ts`) — лише HTTP, бізнес-логіка — у `*.service.ts`
 
-Пакети з'являються на етапі 2 (див. план).
+Команди: `pnpm dev` (усе в Docker, http://localhost:5173), `pnpm check` (те саме, що CI), `pnpm --filter @gym-log/backend test`. Подробиці — [docs/development.md](docs/development.md), рішення — [docs/decisions.md](docs/decisions.md).
 
 ## Макети — еталон інтерфейсу
 

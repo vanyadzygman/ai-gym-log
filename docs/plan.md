@@ -37,37 +37,37 @@
 
 **Монорепозиторій**
 
-- [ ] pnpm workspaces, кореневий `package.json`, `tsconfig.base.json`
-- [ ] Пакет `shared`: збірка, перша Zod-схема (health)
-- [ ] ESLint flat config, Prettier
-- [ ] Husky, lint-staged, commitlint
+- [x] pnpm workspaces, кореневий `package.json`, `tsconfig.base.json`
+- [x] Пакет `shared`: збірка, перша Zod-схема (health)
+- [x] ESLint flat config, Prettier
+- [x] Husky, lint-staged, commitlint
 
 **Бекенд**
 
-- [ ] Пакет `backend`: Fastify, `app.ts` і `server.ts`
-- [ ] Перевірка змінних оточення через Zod, `.env.example`
-- [ ] Єдина обробка помилок
-- [ ] `GET /api/health` і тест на нього
+- [x] Пакет `backend`: Fastify, `app.ts` і `server.ts`
+- [x] Перевірка змінних оточення через Zod, `.env.example`
+- [x] Єдина обробка помилок
+- [x] `GET /api/health` і тест на нього
 
 **Фронтенд**
 
-- [ ] Пакет `frontend` із шаблону Vite `react-ts`, proxy `/api`
-- [ ] SCSS: токени з макетів, міксини, reset, темна й світла теми
-- [ ] Роутер і сторінки-каркаси
-- [ ] Мобільний layout з нижньою навігацією (`BottomNav`)
-- [ ] Базові UI-компоненти: `Button`, `Card`, `Input`
-- [ ] Vitest і React Testing Library, тести базових компонентів
+- [x] Пакет `frontend` із шаблону Vite `react-ts`, proxy `/api`
+- [x] SCSS: токени з макетів, міксини, reset, темна й світла теми
+- [x] Роутер і сторінки-каркаси
+- [x] Мобільний layout з нижньою навігацією (`BottomNav`)
+- [x] Базові UI-компоненти: `Button`, `Card`, `Input`
+- [x] Vitest і React Testing Library, тести базових компонентів
 
 **Інфраструктура**
 
-- [ ] Dockerfile бекенду й фронтенду, `docker-compose.yml` з hot reload
-- [ ] `scripts/`: `setup.sh`, `dev.sh`, `check.sh`, `db-reset.sh`
-- [ ] GitHub Actions: lint, typecheck, тести, build
+- [x] Dockerfile бекенду й фронтенду, `docker-compose.yml` з hot reload
+- [x] `scripts/`: `setup.sh`, `dev.sh`, `check.sh`, `db-reset.sh`
+- [x] GitHub Actions: lint, typecheck, тести, build
 
 **Документація**
 
-- [ ] `architecture.md`, `development.md`, `frontend.md`, `decisions.md`, `ideas.md`
-- [ ] README: швидкий старт
+- [x] `architecture.md`, `development.md`, `frontend.md`, `decisions.md`, `ideas.md`
+- [x] README: швидкий старт
 
 ## Етап 3. База даних і авторизація
 

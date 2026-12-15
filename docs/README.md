@@ -4,12 +4,16 @@
 
 - [about.md](about.md) — що це за проєкт і в чому полягає експеримент
 - [plan.md](plan.md) — план робіт із чекбоксами
-- [data-model.md](data-model.md) — сутності, поля й зв'язки
 - [ideas.md](ideas.md) — ідеї на потім
+- [data-model.md](data-model.md) — сутності, поля й зв'язки
 - [mockups/index.html](mockups/index.html) — макети всіх екранів (відкрити в браузері)
 
 ## Розробка
 
+- [development.md](development.md) — локальний запуск, скрипти, тести, часті проблеми
+- [architecture.md](architecture.md) — з чого складається система
+- [frontend.md](frontend.md) — структура фронтенду, токени, теми
+- [decisions.md](decisions.md) — журнал рішень
 - [git-workflow.md](git-workflow.md) — гілки, формат комітів, PR
 
 ## AI-розробка
@@ -19,4 +23,4 @@
 - [ai/prompts.md](ai/prompts.md) — подальші вказівки замовника
 - [ai/experiment-log.md](ai/experiment-log.md) — щоденник експерименту за етапами
 
-Решта розділів (архітектура, API, фронтенд, локальний запуск, деплой, журнал рішень) з'являється разом із відповідним кодом, за [планом](plan.md).
+Решта розділів (API, деплой) з'являється разом із відповідним кодом, за [планом](plan.md).
