@@ -9,12 +9,16 @@
     "node": ">=24"
   },
   "scripts": {
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "build": "pnpm -r build",
     "mockups": "node docs/mockups/render.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/sofia-sans": "^5.3.1",
     "@fontsource-variable/sofia-sans-extra-condensed": "^5.3.1",
     "@playwright/test": "^1.66.0",
-    "sass": "^1.109.0"
+    "sass": "^1.109.0",
+    "typescript": "6.0.3"
   }
 }
