@@ -12,6 +12,7 @@
 
 - [development.md](development.md) — локальний запуск, скрипти, тести, часті проблеми
 - [architecture.md](architecture.md) — з чого складається система
+- [api.md](api.md) — ендпоінти, помилки, авторизація
 - [frontend.md](frontend.md) — структура фронтенду, токени, теми
 - [decisions.md](decisions.md) — журнал рішень
 - [git-workflow.md](git-workflow.md) — гілки, формат комітів, PR
@@ -23,4 +24,4 @@
 - [ai/prompts.md](ai/prompts.md) — подальші вказівки замовника
 - [ai/experiment-log.md](ai/experiment-log.md) — щоденник експерименту за етапами
 
-Решта розділів (API, деплой) з'являється разом із відповідним кодом, за [планом](plan.md).
+Інструкція з деплою з'явиться на етапі 8, за [планом](plan.md).

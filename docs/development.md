@@ -31,17 +31,25 @@
 | `./scripts/check.sh` або `pnpm check`                    | lint, форматування, типи, тести, збірка — те саме, що CI                                                |
 | `./scripts/db-reset.sh`                                  | видаляє локальну базу й створює порожню                                                                 |
 | `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` | окремі перевірки                                                                                        |
+| `pnpm e2e`                                               | наскрізні тести в браузері                                                                              |
 | `pnpm format`                                            | форматує всі файли                                                                                      |
 | `pnpm --filter @gym-log/backend test`                    | тести одного пакета                                                                                     |
 | `pnpm mockups`                                           | перемальовує [макети](mockups/index.html); один раз перед цим — `pnpm exec playwright install chromium` |
 
 ## Змінні оточення
 
-Лежать у `.env` (створюється з `.env.example`, у git не потрапляє): порти, доступ до локальної бази, рівень логів.
+Лежать у `.env` (створюється з `.env.example`, у git не потрапляє): порти, доступ до локальної бази, секрет сесій, рівень логів. Якщо змінюєте `POSTGRES_PORT`, змініть порт і в `DATABASE_URL` та `TEST_DATABASE_URL`.
+
+## База даних
+
+Контейнер бекенду сам застосовує міграції й заповнює бібліотеку вправ.
+
+Змінити схему: відредагуйте `backend/prisma/schema.prisma` і виконайте `pnpm --filter @gym-log/backend db:migrate`. Команда створить міграцію й оновить клієнт Prisma.
 
 ## Тести
 
-Vitest у кожному пакеті, файли `*.test.ts(x)` лежать поруч із кодом. На фронтенді — React Testing Library: тести перевіряють те, що бачить користувач.
+- **Модульні й інтеграційні** — Vitest, файли `*.test.ts(x)` лежать поруч із кодом. Тести API працюють зі справжньою базою `gymlog_test`, яку створюють самі; потрібен лише запущений Postgres (`docker compose up -d --wait postgres`, `check.sh` робить це сам). Тести фронтенду перевіряють те, що бачить користувач.
+- **Наскрізні (e2e)** — Playwright у `e2e/`, розмір екрана iPhone. `pnpm e2e` запускає їх у Chromium, `pnpm e2e:webkit` — у WebKit, рушії Safari; у CI працює WebKit. Перед першим запуском: `pnpm exec playwright install chromium webkit`.
 
 ## Git-хуки
 
@@ -52,5 +60,7 @@ Vitest у кожному пакеті, файли `*.test.ts(x)` лежать п
 - **`port is already allocated`.** Порт зайнятий іншою програмою. Змініть `FRONTEND_PORT`, `BACKEND_PORT` або `POSTGRES_PORT` у `.env`.
 - **`failed to connect to the docker API`.** Docker Desktop не запущено.
 - **Docker Desktop на Windows падає з помилкою про `engine.sock`.** Таке трапляється, якщо його запустила програма з ізольованим доступом до файлів. Запустіть Docker Desktop вручну з меню «Пуск».
+- **WebKit не запускається на Windows, «Host system is missing dependencies».** Його блокує Smart App Control. Користуйтеся `pnpm e2e`, WebKit перевірить CI.
+- **Docker відповідає `500 Internal Server Error`, команди падають з `Resource temporarily unavailable`.** Імовірно, закінчилося місце на диску. Дані Docker можна перенести на інший диск: Docker Desktop → Settings → Resources → Advanced → Disk image location.
 - **`An Application Control policy has blocked this file`.** Smart App Control у Windows блокує нативні модулі деяких свіжих версій пакетів. Тому `tsdown` закріплено на версії 0.23.9 (з Rolldown 1.4.0). Не оновлюйте його, доки нова версія не запускається.
 - **`/usr/bin/env: 'bash\r'`.** Git перетворив кінці рядків. У репозиторії це виправляє `.gitattributes`; для старого клону виконайте `git add --renormalize .`.

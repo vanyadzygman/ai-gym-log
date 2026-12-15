@@ -9,6 +9,8 @@ export default defineConfig([
   globalIgnores([
     '**/dist',
     '**/coverage',
+    '**/playwright-report',
+    '**/test-results',
     '**/node_modules',
     'docs/mockups/build',
     'backend/generated',

@@ -27,12 +27,17 @@ services:
       HOST: 0.0.0.0
       PORT: 3000
       LOG_LEVEL: ${LOG_LEVEL:-info}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-gymlog}:${POSTGRES_PASSWORD:-gymlog}@postgres:5432/${POSTGRES_DB:-gymlog}
+      JWT_SECRET: ${JWT_SECRET:-local-development-secret-change-me}
+      # End-to-end tests register many users from one address.
+      AUTH_ATTEMPTS_PER_MINUTE: 1000
       # File events do not cross from a Windows or macOS host into the container.
       CHOKIDAR_USEPOLLING: 'true'
     ports:
       - '127.0.0.1:${BACKEND_PORT:-3000}:3000'
     volumes:
       - ./backend/src:/app/backend/src
+      - ./backend/prisma:/app/backend/prisma
       - ./shared/src:/app/shared/src
     depends_on:
       postgres:
@@ -47,7 +52,7 @@ services:
         ]
       interval: 3s
       timeout: 3s
-      retries: 20
+      retries: 40
 
   frontend:
     build:
@@ -67,6 +72,17 @@ services:
     depends_on:
       backend:
         condition: service_healthy
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:5173').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))",
+        ]
+      interval: 3s
+      timeout: 3s
+      retries: 20
 
 volumes:
   postgres-data:

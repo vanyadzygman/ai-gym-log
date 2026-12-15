@@ -1,6 +1,75 @@
 # Модель даних
 
-> Проєктний варіант. На етапі 3 його буде звірено з Prisma-схемою та доповнено ER-діаграмою.
+Схема — `backend/prisma/schema.prisma`, міграції — `backend/prisma/migrations/`.
+
+```mermaid
+erDiagram
+  User ||--o{ WorkoutDay : "програма"
+  User ||--o{ Exercise : "власні вправи"
+  User ||--o{ WorkoutSession : "тренування"
+  WorkoutDay ||--o{ DayExercise : "вправи дня"
+  Exercise ||--o{ DayExercise : ""
+  WorkoutDay |o--o{ WorkoutSession : "за яким днем"
+  WorkoutSession ||--o{ SessionExercise : "знімок вправ"
+  Exercise ||--o{ SessionExercise : ""
+
+  User {
+    uuid id PK
+    string email UK
+    string passwordHash
+    enum theme
+    int weeklyGoal
+  }
+  Exercise {
+    uuid id PK
+    uuid ownerId FK "порожньо для системних"
+    string slug UK "порожньо для власних"
+    string name
+    enum_array primaryMuscles
+    enum_array secondaryMuscles
+    enum equipment
+  }
+  WorkoutDay {
+    uuid id PK
+    uuid userId FK
+    int position
+    string name
+    enum color
+    enum cover
+  }
+  DayExercise {
+    uuid id PK
+    uuid dayId FK
+    uuid exerciseId FK
+    int position
+    string hint
+    int restSeconds
+  }
+  WorkoutSession {
+    uuid id PK
+    uuid userId FK
+    uuid dayId FK "порожньо, якщо день видалено"
+    string dayName
+    enum dayColor
+    enum dayCover
+    date date
+    timestamp startedAt
+    timestamp finishedAt "порожньо, поки триває"
+    string note
+  }
+  SessionExercise {
+    uuid id PK
+    uuid sessionId FK
+    uuid exerciseId FK
+    int position
+    string name
+    string hint
+    int restSeconds
+    enum status
+    decimal weightKg
+    string replacedName
+  }
+```
 
 ## Принципи
 
@@ -27,7 +96,7 @@
 | `slug`                               | стабільний ключ системної вправи: за ним працюють seed та ілюстрації |
 | `name`                               | назва                                                                |
 | `primaryMuscles`, `secondaryMuscles` | основні й допоміжні м'язи, для фільтра та схеми тіла                 |
-| `equipment`                          | штанга, гантелі, тренажер, блок, власна вага, інше                   |
+| `equipment`                          | штанга, гантелі, тренажер, Сміт, блок, власна вага, кардіо, інше     |
 
 ### WorkoutDay — день програми
 
@@ -51,14 +120,14 @@
 
 ### WorkoutSession — тренування
 
-| Поле                      | Опис                                                           |
-| ------------------------- | -------------------------------------------------------------- |
-| `userId`                  | власник                                                        |
-| `dayId`                   | день програми; стає порожнім, якщо день видалено               |
-| `dayName`, `dayColor`     | знімок дня                                                     |
-| `date`                    | локальна дата тренування                                       |
-| `startedAt`, `finishedAt` | початок і завершення; порожнє `finishedAt` — тренування триває |
-| `note`                    | нотатка, необов'язкова                                         |
+| Поле                              | Опис                                                           |
+| --------------------------------- | -------------------------------------------------------------- |
+| `userId`                          | власник                                                        |
+| `dayId`                           | день програми; стає порожнім, якщо день видалено               |
+| `dayName`, `dayColor`, `dayCover` | знімок дня                                                     |
+| `date`                            | локальна дата тренування                                       |
+| `startedAt`, `finishedAt`         | початок і завершення; порожнє `finishedAt` — тренування триває |
+| `note`                            | нотатка, необов'язкова                                         |
 
 Одночасно користувач може мати лише одне незавершене тренування. Це гарантує частковий унікальний індекс у БД.
 
@@ -119,3 +188,5 @@
 | 8   | Гиперэкстензия                      | 4 × 12–15 | 60 с       |
 
 Разом 18 різних вправ. Конкретні вправи на середню й задню дельту в плані не вказано, їх запропонував Claude.
+
+Сама програма записана в `backend/src/modules/program/starter-program.ts`, бібліотека з 48 вправ — у `backend/src/modules/exercises/exercise-library.ts`. Seed додає й оновлює системні вправи за `slug`, тому його безпечно запускати під час кожного деплою.
