@@ -1,5 +1,9 @@
-import { EmptyState } from '../components/ui';
+import { createBrowserRouter } from 'react-router';
+import { RouterProvider } from 'react-router/dom';
+import { routes } from './routes';
+
+const router = createBrowserRouter(routes);
 
 export function App() {
-  return <EmptyState title="Gym Log" />;
+  return <RouterProvider router={router} />;
 }
