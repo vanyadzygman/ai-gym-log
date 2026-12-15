@@ -1,0 +1,50 @@
+@use '../../../styles/mixins' as *;
+
+.page {
+  max-width: var(--column);
+  margin: 0 auto;
+  padding: 0 24px calc(env(safe-area-inset-bottom) + 24px);
+
+  h1 {
+    @include display(64px, 850, 0.95);
+
+    margin: 22px 0 18px;
+  }
+
+  form {
+    display: grid;
+    gap: 16px;
+  }
+
+  button {
+    margin-top: 8px;
+  }
+}
+
+// The plate hangs from the top edge of the screen, only its lower part is visible.
+.logo {
+  height: 240px;
+  margin: 0 -24px;
+  overflow: hidden;
+
+  svg {
+    width: 360px;
+    height: 360px;
+    margin: -120px auto 0;
+  }
+}
+
+.error {
+  color: var(--danger);
+}
+
+.link {
+  @include tap-target;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  font-weight: 600;
+  color: var(--link);
+}

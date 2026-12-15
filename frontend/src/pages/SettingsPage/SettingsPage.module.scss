@@ -1,0 +1,22 @@
+.section {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 14px 20px 18px;
+  color: var(--muted);
+
+  h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  button {
+    margin-top: 4px;
+    color: var(--text);
+  }
+
+  .error {
+    color: var(--danger);
+  }
+}

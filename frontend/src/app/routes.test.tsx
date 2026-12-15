@@ -1,28 +1,35 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createMemoryRouter } from 'react-router';
-import { RouterProvider } from 'react-router/dom';
 import { expect, it } from 'vitest';
-import { routes } from './routes';
+import { guest, renderApp } from '../test/render-app';
 
-const open = (path: string) =>
-  render(<RouterProvider router={createMemoryRouter(routes, { initialEntries: [path] })} />);
+const title = (name: string) => screen.findByRole('heading', { level: 1, name });
 
 it('switches sections from the bottom navigation', async () => {
-  open('/');
-  await userEvent.click(screen.getByRole('link', { name: 'Календарь' }));
-  expect(screen.getByRole('heading', { level: 1, name: 'Календарь' })).toBeVisible();
+  renderApp('/');
+  await userEvent.click(await screen.findByRole('link', { name: 'Календарь' }));
+  expect(await title('Календарь')).toBeVisible();
 });
 
 it('opens settings from the home screen and returns back', async () => {
-  open('/');
-  await userEvent.click(screen.getByRole('link', { name: 'Настройки' }));
-  expect(screen.getByRole('heading', { level: 1, name: 'Настройки' })).toBeVisible();
+  renderApp('/');
+  await userEvent.click(await screen.findByRole('link', { name: 'Настройки' }));
+  expect(await title('Настройки')).toBeVisible();
   await userEvent.click(screen.getByRole('link', { name: 'Назад' }));
-  expect(screen.getByRole('heading', { level: 1, name: 'Статистика' })).toBeVisible();
+  expect(await title('Статистика')).toBeVisible();
 });
 
-it('explains that the page does not exist', () => {
-  open('/nope');
-  expect(screen.getByRole('link', { name: 'Вернуться на главную' })).toBeVisible();
+it('explains that the page does not exist', async () => {
+  renderApp('/nope');
+  expect(await screen.findByRole('link', { name: 'Вернуться на главную' })).toBeVisible();
+});
+
+it('sends a guest to the login screen', async () => {
+  renderApp('/calendar', { 'GET /api/auth/me': guest });
+  expect(await screen.findByRole('button', { name: 'Войти' })).toBeVisible();
+});
+
+it('does not show the login screen to a signed-in user', async () => {
+  renderApp('/login');
+  expect(await screen.findByRole('navigation', { name: 'Разделы' })).toBeVisible();
 });

@@ -1,0 +1,18 @@
+// Appears only when the answer is slow, so a quick start does not flash.
+.splash {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  animation: appear 0.3s 0.4s both;
+
+  svg {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
