@@ -11,6 +11,7 @@ import { authRoutes } from './modules/auth/auth.routes';
 import { exerciseRoutes } from './modules/exercises/exercises.routes';
 import { healthRoutes } from './modules/health/health.routes';
 import { programRoutes } from './modules/program/program.routes';
+import { workoutRoutes } from './modules/workouts/workouts.routes';
 import { registerAuth, requireUser } from './plugins/auth';
 import { registerErrorHandler } from './plugins/error-handler';
 
@@ -50,6 +51,7 @@ export function buildApp(env: Env) {
         user.addHook('preHandler', requireUser);
         exerciseRoutes(user);
         programRoutes(user);
+        workoutRoutes(user);
         userDone();
       });
       done();

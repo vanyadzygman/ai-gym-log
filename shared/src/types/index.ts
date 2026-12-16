@@ -17,6 +17,13 @@ import type {
   updateDaySchema,
   workoutDaySchema,
 } from '../schemas/program';
+import type {
+  exerciseStatusSchema,
+  nextWorkoutSchema,
+  updateWorkoutExerciseSchema,
+  workoutExerciseSchema,
+  workoutSchema,
+} from '../schemas/workouts';
 
 export type Credentials = z.infer<typeof credentialsSchema>;
 export type User = z.infer<typeof userSchema>;
@@ -37,3 +44,9 @@ export type WorkoutDay = z.infer<typeof workoutDaySchema>;
 export type UpdateDay = z.infer<typeof updateDaySchema>;
 export type AddDayExercise = z.infer<typeof addDayExerciseSchema>;
 export type UpdateDayExercise = z.infer<typeof updateDayExerciseSchema>;
+
+export type ExerciseStatus = z.infer<typeof exerciseStatusSchema>;
+export type WorkoutExercise = z.infer<typeof workoutExerciseSchema>;
+export type Workout = z.infer<typeof workoutSchema>;
+export type NextWorkout = z.infer<typeof nextWorkoutSchema>;
+export type UpdateWorkoutExercise = z.infer<typeof updateWorkoutExerciseSchema>;
