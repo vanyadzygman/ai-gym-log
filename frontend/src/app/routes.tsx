@@ -1,6 +1,7 @@
 import type { RouteObject } from 'react-router';
 import { SessionGate } from '../features/auth';
 import { CalendarPage } from '../pages/CalendarPage';
+import { DayEditPage } from '../pages/DayEditPage';
 import { ExercisePage } from '../pages/ExercisePage';
 import { HomePage } from '../pages/HomePage';
 import { LibraryPage } from '../pages/LibraryPage';
@@ -33,6 +34,7 @@ export const routes: RouteObject[] = [
             children: [
               { path: '/', element: <HomePage /> },
               { path: '/program', element: <ProgramPage /> },
+              { path: '/program/:dayId', element: <DayEditPage /> },
               { path: '/exercises', element: <LibraryPage /> },
               { path: '/exercises/new', element: <NewExercisePage /> },
               { path: '/exercises/:exerciseId', element: <ExercisePage /> },

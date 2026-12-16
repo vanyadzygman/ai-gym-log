@@ -1,0 +1,42 @@
+@use '../../../styles/mixins' as *;
+
+.search {
+  display: block;
+  padding: 8px 20px 10px;
+
+  input {
+    width: 100%;
+    height: 50px;
+    padding: 0 16px;
+    border-radius: var(--radius-s);
+    background: var(--field);
+    font-size: 17px;
+  }
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.thumb {
+  width: 56px;
+  height: 56px;
+  flex: none;
+}
+
+.pick {
+  @include tap-target;
+
+  padding: 0 12px;
+  font-weight: 600;
+  color: var(--link);
+}
+
+.nothing {
+  padding: 12px 20px;
+  color: var(--muted);
+}

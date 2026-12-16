@@ -1,0 +1,53 @@
+@mixin selected {
+  box-shadow:
+    0 0 0 3px var(--base),
+    0 0 0 6px var(--text);
+}
+
+.swatches {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 14px;
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+
+    &::before {
+      content: '';
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--swatch);
+    }
+
+    &[aria-checked='true']::before {
+      @include selected;
+    }
+  }
+}
+
+.covers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 12px 20px 4px;
+
+  button {
+    height: 60px;
+    border-radius: var(--radius-s);
+    overflow: hidden;
+
+    &[aria-checked='true'] {
+      @include selected;
+    }
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}

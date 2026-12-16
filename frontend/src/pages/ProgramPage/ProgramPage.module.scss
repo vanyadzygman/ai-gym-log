@@ -1,0 +1,25 @@
+.day > div {
+  gap: 4px;
+  padding-left: 8px;
+}
+
+.thumb {
+  width: 56px;
+  height: 56px;
+  margin-right: 10px;
+  border-radius: var(--radius-s);
+}
+
+.add {
+  margin: 12px 20px;
+}
+
+.note,
+.error {
+  padding: 2px 20px 10px;
+  color: var(--muted);
+}
+
+.error {
+  color: var(--danger);
+}

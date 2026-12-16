@@ -1,0 +1,46 @@
+@use '../../styles/mixins' as *;
+
+.action {
+  @include tap-target;
+
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--muted);
+}
+
+.rename {
+  padding: 0 20px 12px;
+}
+
+.renameActions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.section {
+  padding: 18px 20px 6px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.note {
+  padding: 0 20px 8px;
+  color: var(--muted);
+}
+
+.error {
+  padding: 8px 20px 0;
+  color: var(--danger);
+}
+
+.add {
+  margin: 12px 20px;
+}
+
+.confirm {
+  display: grid;
+  gap: 8px;
+  padding: 8px 20px 0;
+}
