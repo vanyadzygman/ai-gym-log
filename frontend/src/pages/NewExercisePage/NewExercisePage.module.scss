@@ -1,0 +1,46 @@
+.form {
+  display: grid;
+  gap: 16px;
+  padding: 4px 20px 24px;
+}
+
+.map {
+  width: 100%;
+  height: 220px;
+}
+
+.muscles {
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  button {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: var(--radius-m);
+    background: var(--quiet);
+    font-weight: 600;
+
+    &[aria-pressed='true'] {
+      background: var(--accent);
+      color: var(--ink);
+    }
+  }
+}
+
+.error {
+  margin-top: 6px;
+  color: var(--danger);
+}

@@ -1,9 +1,11 @@
 import type { RouteObject } from 'react-router';
 import { SessionGate } from '../features/auth';
 import { CalendarPage } from '../pages/CalendarPage';
+import { ExercisePage } from '../pages/ExercisePage';
 import { HomePage } from '../pages/HomePage';
 import { LibraryPage } from '../pages/LibraryPage';
 import { LoginPage } from '../pages/LoginPage';
+import { NewExercisePage } from '../pages/NewExercisePage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 import { ProgramPage } from '../pages/ProgramPage';
 import { RegisterPage } from '../pages/RegisterPage';
@@ -32,6 +34,8 @@ export const routes: RouteObject[] = [
               { path: '/', element: <HomePage /> },
               { path: '/program', element: <ProgramPage /> },
               { path: '/exercises', element: <LibraryPage /> },
+              { path: '/exercises/new', element: <NewExercisePage /> },
+              { path: '/exercises/:exerciseId', element: <ExercisePage /> },
               { path: '/calendar', element: <CalendarPage /> },
               { path: '/stats', element: <StatsPage /> },
               { path: '/settings', element: <SettingsPage /> },
