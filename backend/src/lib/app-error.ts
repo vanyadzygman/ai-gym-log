@@ -10,3 +10,5 @@ export class AppError extends Error {
     this.code = code;
   }
 }
+
+export const notFound = (message: string) => new AppError(404, 'NOT_FOUND', message);

@@ -8,8 +8,10 @@ import {
   type ZodTypeProvider,
 } from './lib/zod-type-provider';
 import { authRoutes } from './modules/auth/auth.routes';
+import { exerciseRoutes } from './modules/exercises/exercises.routes';
 import { healthRoutes } from './modules/health/health.routes';
-import { registerAuth } from './plugins/auth';
+import { programRoutes } from './modules/program/program.routes';
+import { registerAuth, requireUser } from './plugins/auth';
 import { registerErrorHandler } from './plugins/error-handler';
 
 declare module 'fastify' {
@@ -42,6 +44,14 @@ export function buildApp(env: Env) {
     (api, _options, done) => {
       healthRoutes(api);
       authRoutes(api, env);
+
+      // Everything below needs a signed-in user.
+      api.register((user, _userOptions, userDone) => {
+        user.addHook('preHandler', requireUser);
+        exerciseRoutes(user);
+        programRoutes(user);
+        userDone();
+      });
       done();
     },
     { prefix: '/api' },

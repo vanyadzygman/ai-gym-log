@@ -61,6 +61,50 @@
 
 **200** — [користувач](#користувач). **401** `UNAUTHORIZED`.
 
+### Бібліотека вправ
+
+Потрібна авторизація.
+
+#### `GET /api/exercises`
+
+Вправи, які бачить користувач: 48 вправ бібліотеки та його власні, за абеткою. Пошук і фільтр за групою м'язів працюють на клієнті: список невеликий.
+
+**200** — масив [вправ](#вправа).
+
+#### `GET /api/exercises/:id`
+
+**200** — [вправа](#вправа). **404** `NOT_FOUND` — немає такої або вона чужа.
+
+#### `POST /api/exercises`
+
+Створює власну вправу.
+
+| Поле               | Правила                          |
+| ------------------ | -------------------------------- |
+| `name`             | від 2 до 80 символів             |
+| `primaryMuscles`   | хоча б один [м'яз](#мязи)        |
+| `secondaryMuscles` | м'язи, яких немає серед основних |
+
+**201** — [вправа](#вправа) з `slug: null` і `equipment: "other"`.
+
+### Програма
+
+Потрібна авторизація. Будь-яка зміна відповідає **всією програмою** — масивом [днів](#день-програми) по порядку. Так клієнт завжди показує те, що збережено. Чужий день чи вправа — **404** `NOT_FOUND`.
+
+| Метод і шлях                              | Тіло                                              | Що робить                                                                                  |
+| ----------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `GET /api/program`                        |                                                   | програма                                                                                   |
+| `POST /api/program/days`                  |                                                   | додає день у кінець; назва «День N», вільний колір. **409** `DAY_LIMIT`, якщо днів уже 7   |
+| `PATCH /api/program/days/:dayId`          | `name`, `color`, `cover` — будь-які з них         | змінює день                                                                                |
+| `DELETE /api/program/days/:dayId`         |                                                   | видаляє день; минулі тренування лишаються в історії. **409** `LAST_DAY` для останнього дня |
+| `PUT /api/program/order`                  | `{ "ids": [...] }` — усі дні в новому порядку     | порядок днів                                                                               |
+| `POST /api/program/days/:dayId/exercises` | `exerciseId`, необов'язкові `hint`, `restSeconds` | додає вправу в кінець дня; за замовчуванням «4 × 10–12» і 90 с                             |
+| `PUT /api/program/days/:dayId/order`      | `{ "ids": [...] }` — усі вправи дня               | порядок вправ                                                                              |
+| `PATCH /api/program/exercises/:id`        | `hint` (до 40 символів), `restSeconds` (0–900)    | змінює вправу в дні                                                                        |
+| `DELETE /api/program/exercises/:id`       |                                                   | прибирає вправу з дня                                                                      |
+
+Якщо в `ids` бракує елемента чи є зайвий (список змінився в іншій вкладці), — **409** `ORDER_OUTDATED`.
+
 ## Об'єкти
 
 ### Користувач
@@ -75,3 +119,36 @@
 ```
 
 `theme`: `dark`, `light` або `system`.
+
+### Вправа
+
+```json
+{
+  "id": "0193c0de-0000-7000-8000-000000000101",
+  "slug": "bench-press",
+  "name": "Жим штанги лёжа",
+  "primaryMuscles": ["chest"],
+  "secondaryMuscles": ["triceps", "frontDelts"],
+  "equipment": "barbell"
+}
+```
+
+`equipment`: `barbell`, `dumbbell`, `machine`, `smith`, `cable`, `bodyweight`, `cardio`, `other`.
+
+### М'язи
+
+`chest`, `frontDelts`, `sideDelts`, `rearDelts`, `biceps`, `triceps`, `forearms`, `traps`, `lats`, `lowerBack`, `abs`, `obliques`, `glutes`, `quads`, `hamstrings`, `adductors`, `abductors`, `calves`. Групи для фільтра описано в `shared/src/schemas/exercises.ts`.
+
+### День програми
+
+```json
+{
+  "id": "0193c0de-0000-7000-8000-000000000001",
+  "name": "Понедельник",
+  "color": "mint",
+  "cover": "bench",
+  "exercises": [{ "id": "…", "hint": "4 × 6–8", "restSeconds": 150, "exercise": { "…": "вправа" } }]
+}
+```
+
+`color`: `mint`, `yellow`, `violet`, `coral`, `sky`, `pink`, `sand`. `cover`: `bench`, `rack`, `cable`.
