@@ -1,0 +1,22 @@
+.map {
+  display: block;
+}
+
+.body {
+  fill: var(--outline);
+  fill-opacity: 0.35;
+}
+
+.muscle {
+  fill: var(--outline);
+  fill-opacity: 0.75;
+}
+
+.primary {
+  fill: var(--accent);
+}
+
+.secondary {
+  fill: var(--accent);
+  fill-opacity: 0.5;
+}

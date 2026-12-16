@@ -1,0 +1,19 @@
+.figure {
+  display: block;
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  background: var(--figure-bg);
+  // Weights and muscles take the colour of the day; outside a day it is the accent.
+  --figure-accent: var(--day, var(--accent));
+}
+
+.fallback {
+  display: flex;
+  padding: 4px;
+
+  // The muscle map keeps its proportions inside the square.
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
