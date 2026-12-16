@@ -1,0 +1,46 @@
+@use '../../../styles/mixins' as *;
+
+.sheet {
+  width: 100%;
+  max-width: var(--column);
+  max-height: calc(100dvh - 72px);
+  margin: auto auto 0;
+  padding: 14px 0 calc(env(safe-area-inset-bottom) + 16px);
+  border: 0;
+  border-radius: 24px 24px 0 0;
+  background: var(--base);
+  color: var(--text);
+  overflow-y: auto;
+
+  &::backdrop {
+    background: rgb(12 15 17 / 62%);
+  }
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  padding: 0 8px 8px 20px;
+
+  div {
+    flex: 1;
+  }
+
+  h2 {
+    @include display(34px);
+  }
+
+  p {
+    margin-top: 6px;
+    color: var(--muted);
+  }
+}
+
+.close {
+  @include tap-target;
+
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--muted);
+}

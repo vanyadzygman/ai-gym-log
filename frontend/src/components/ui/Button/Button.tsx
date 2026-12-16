@@ -2,8 +2,8 @@ import type { ComponentProps } from 'react';
 import styles from './Button.module.scss';
 
 interface ButtonProps extends ComponentProps<'button'> {
-  /** accent: main action; day: main action in the colour of the current day; ink: on a coloured card */
-  variant?: 'quiet' | 'accent' | 'day' | 'ink';
+  /** accent: main action; day: main action in the colour of the current day; ink: on a coloured card; danger: deletion */
+  variant?: 'quiet' | 'accent' | 'day' | 'ink' | 'danger';
   wide?: boolean;
 }
 

@@ -1,0 +1,45 @@
+@use '../../../styles/mixins' as *;
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 4px 8px 4px 20px;
+}
+
+.link {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 48px;
+}
+
+.text {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+}
+
+.title {
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.arrow {
+  @include tap-target;
+
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--muted);
+}

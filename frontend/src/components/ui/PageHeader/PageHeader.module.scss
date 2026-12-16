@@ -18,6 +18,10 @@
   }
 }
 
+.spacer {
+  flex: 1;
+}
+
 .action {
   @include tap-target;
 

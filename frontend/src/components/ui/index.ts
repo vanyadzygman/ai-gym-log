@@ -4,4 +4,8 @@ export * from './Card';
 export * from './EmptyState';
 export * from './Icon';
 export * from './Input';
+export * from './ListRow';
+export * from './Modal';
 export * from './PageHeader';
+export * from './QueryState';
+export * from './SortableList';

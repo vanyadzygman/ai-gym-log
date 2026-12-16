@@ -1,0 +1,21 @@
+@use '../../../styles/mixins' as *;
+
+.handle {
+  @include tap-target;
+
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--muted);
+  cursor: grab;
+  // Without it the browser treats the finger as scrolling and dragging never starts.
+  touch-action: none;
+}
+
+.dragging {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--radius-m);
+  background: var(--raised);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
+}

@@ -37,6 +37,11 @@
   color: var(--on-ink);
 }
 
+.danger {
+  background: var(--danger);
+  color: var(--on-danger);
+}
+
 .wide {
   width: 100%;
   min-height: 54px;
