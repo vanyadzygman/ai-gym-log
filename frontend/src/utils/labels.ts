@@ -62,6 +62,9 @@ export function formatRest(seconds: number) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
+/** 62.5 → "62,5 кг" */
+export const formatWeight = (kg: number) => `${String(kg).replace('.', ',')} кг`;
+
 /** Russian plural: plural(5, ['упражнение', 'упражнения', 'упражнений']) → "упражнений" */
 export function plural(count: number, [one, few, many]: [string, string, string]) {
   const tens = count % 100;

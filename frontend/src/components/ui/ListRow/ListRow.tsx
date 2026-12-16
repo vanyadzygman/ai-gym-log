@@ -12,10 +12,12 @@ interface ListRowProps {
   trailing?: ReactNode;
   /** Makes the text and the arrow a link to this address. */
   to?: string;
+  /** Makes the text and the arrow a button. */
+  onClick?: () => void;
 }
 
 /** A row of a list: picture, two lines of text and an action. */
-export function ListRow({ title, subtitle, leading, trailing, to }: ListRowProps) {
+export function ListRow({ title, subtitle, leading, trailing, to, onClick }: ListRowProps) {
   const text = (
     <span className={styles.text}>
       <span className={styles.title}>{title}</span>
@@ -23,19 +25,28 @@ export function ListRow({ title, subtitle, leading, trailing, to }: ListRowProps
     </span>
   );
 
+  const arrow = (
+    <span className={styles.arrow}>
+      <Icon name="forward" />
+    </span>
+  );
+
   return (
     <div className={styles.row}>
       {leading}
-      {to ? (
+      {to && (
         <Link to={to} className={styles.link}>
           {text}
-          <span className={styles.arrow}>
-            <Icon name="forward" />
-          </span>
+          {arrow}
         </Link>
-      ) : (
-        text
       )}
+      {onClick && (
+        <button type="button" className={styles.link} onClick={onClick}>
+          {text}
+          {arrow}
+        </button>
+      )}
+      {!to && !onClick && text}
       {trailing}
     </div>
   );

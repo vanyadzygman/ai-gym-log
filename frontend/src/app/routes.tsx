@@ -12,6 +12,7 @@ import { ProgramPage } from '../pages/ProgramPage';
 import { RegisterPage } from '../pages/RegisterPage';
 import { SettingsPage } from '../pages/SettingsPage';
 import { StatsPage } from '../pages/StatsPage';
+import { WorkoutPage } from '../pages/WorkoutPage';
 import { AppLayout } from './AppLayout';
 import { ErrorPage } from './ErrorPage';
 
@@ -29,6 +30,8 @@ export const routes: RouteObject[] = [
       {
         element: <SessionGate allow="user" />,
         children: [
+          // The workout has the rest timer at the bottom instead of the navigation.
+          { path: '/workout', element: <WorkoutPage /> },
           {
             element: <AppLayout />,
             children: [

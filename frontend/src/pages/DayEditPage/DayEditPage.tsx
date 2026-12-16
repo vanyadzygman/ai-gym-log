@@ -11,10 +11,10 @@ import {
   QueryState,
   SortableList,
 } from '../../components/ui';
+import { ExercisePicker } from '../../features/exercises';
 import {
   DayAppearance,
   DayExerciseItem,
-  ExercisePicker,
   useAddDayExercise,
   useDeleteDay,
   useProgram,

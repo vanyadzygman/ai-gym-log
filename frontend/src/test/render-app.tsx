@@ -15,6 +15,8 @@ export const testUser: User = {
 };
 
 type Reply = [status: number, body?: unknown];
+/** A fixed reply, or a function for a reply that changes during the test. */
+type FakeReply = Reply | (() => Reply);
 
 export const errorReply = (status: number, code: string, message: string): Reply => [
   status,
@@ -27,14 +29,14 @@ export const guest = errorReply(401, 'UNAUTHORIZED', 'Войдите в акка
  * Opens the whole app at the given address with a fake API.
  * Keys of replies look like "GET /api/auth/me". By default the user is signed in.
  */
-export function renderApp(path: string, replies: Record<string, Reply> = {}) {
-  const all: Record<string, Reply> = { 'GET /api/auth/me': [200, testUser], ...replies };
+export function renderApp(path: string, replies: Record<string, FakeReply> = {}) {
+  const all: Record<string, FakeReply> = { 'GET /api/auth/me': [200, testUser], ...replies };
 
   const fetchMock = vi.fn((url: string, init?: RequestInit) => {
     const key = `${init?.method ?? 'GET'} ${url}`;
     const reply = all[key];
     if (!reply) return Promise.reject(new Error(`No fake reply for ${key}`));
-    const [status, body] = reply;
+    const [status, body] = typeof reply === 'function' ? reply() : reply;
     return Promise.resolve(new Response(body ? JSON.stringify(body) : null, { status }));
   });
   vi.stubGlobal('fetch', fetchMock);
