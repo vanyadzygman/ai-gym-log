@@ -20,7 +20,7 @@
   font-weight: 600;
   color: var(--muted);
 
-  &[aria-current='page'] {
+  &.active {
     color: var(--nav-active);
   }
 }

@@ -7,6 +7,20 @@
     <meta name="description" content="Дневник силовых тренировок" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Gym Log</title>
+    <script>
+      // The theme saved by src/features/settings/theme.ts is applied before the first paint.
+      try {
+        const theme = localStorage.getItem('gym-log-theme');
+        if (theme === 'light' || theme === 'system') {
+          document.documentElement.dataset.theme = theme;
+          if (theme === 'light' || matchMedia('(prefers-color-scheme: light)').matches) {
+            document.querySelector('meta[name="theme-color"]').content = '#edf1ef';
+          }
+        }
+      } catch {
+        // Without storage the app starts dark and applies the theme after loading the user.
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

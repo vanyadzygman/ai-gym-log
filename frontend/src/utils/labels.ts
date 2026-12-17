@@ -74,3 +74,5 @@ export function plural(count: number, [one, few, many]: [string, string, string]
   if (units >= 2 && units <= 4) return few;
   return many;
 }
+
+export const workoutWords: [string, string, string] = ['тренировка', 'тренировки', 'тренировок'];

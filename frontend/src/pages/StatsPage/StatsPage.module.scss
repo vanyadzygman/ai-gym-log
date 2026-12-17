@@ -1,0 +1,21 @@
+@use '../../styles/mixins' as *;
+
+.totals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 8px;
+
+  p {
+    padding: 16px;
+    border-radius: var(--radius-l);
+    background: var(--raised);
+    font-size: 17px;
+  }
+
+  strong {
+    @include display(60px, 850, 0.95);
+
+    display: block;
+  }
+}

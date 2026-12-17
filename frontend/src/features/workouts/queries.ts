@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import * as api from '../../api/workouts';
 import { localDate } from '../../utils/date';
 import { historyKey } from '../history/queries';
+import { statsKey } from '../stats/queries';
 import { useRestTimer } from './timer';
 
 export const currentWorkoutKey = ['workouts', 'current'];
@@ -85,6 +86,7 @@ export function useFinishWorkout() {
       void queryClient.invalidateQueries({ queryKey: currentWorkoutKey, refetchType: 'none' });
       void queryClient.invalidateQueries({ queryKey: nextWorkoutKey });
       void queryClient.invalidateQueries({ queryKey: historyKey });
+      void queryClient.invalidateQueries({ queryKey: statsKey });
     },
   });
 }
