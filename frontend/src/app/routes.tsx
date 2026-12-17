@@ -3,6 +3,7 @@ import { SessionGate } from '../features/auth';
 import { CalendarPage } from '../pages/CalendarPage';
 import { DayEditPage } from '../pages/DayEditPage';
 import { ExercisePage } from '../pages/ExercisePage';
+import { HistoryDayPage } from '../pages/HistoryDayPage';
 import { HomePage } from '../pages/HomePage';
 import { LibraryPage } from '../pages/LibraryPage';
 import { LoginPage } from '../pages/LoginPage';
@@ -42,6 +43,7 @@ export const routes: RouteObject[] = [
               { path: '/exercises/new', element: <NewExercisePage /> },
               { path: '/exercises/:exerciseId', element: <ExercisePage /> },
               { path: '/calendar', element: <CalendarPage /> },
+              { path: '/calendar/:workoutId', element: <HistoryDayPage /> },
               { path: '/stats', element: <StatsPage /> },
               { path: '/settings', element: <SettingsPage /> },
               { path: '*', element: <NotFoundPage /> },

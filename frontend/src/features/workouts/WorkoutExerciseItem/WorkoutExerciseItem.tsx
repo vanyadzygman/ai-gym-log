@@ -1,8 +1,9 @@
-import { weightSchema, type ExerciseStatus, type WorkoutExercise } from '@gym-log/shared';
-import { useId, useState, type ReactNode } from 'react';
+import { weightSchema, type WorkoutExercise } from '@gym-log/shared';
+import { useId, useState } from 'react';
 import { ExerciseFigure } from '../../../components/illustrations';
 import { Button, Icon } from '../../../components/ui';
 import { formatRest, formatWeight } from '../../../utils/labels';
+import { Plate } from '../Plate';
 import { useUpdateWorkoutExercise } from '../queries';
 import { prepareSound } from '../signal';
 import { useRestTimer } from '../timer';
@@ -44,7 +45,7 @@ export function WorkoutExerciseItem({
           aria-pressed={done}
           onClick={() => update.mutate({ id: item.id, status: done ? 'pending' : 'done' })}
         >
-          <Plate status={item.status} />
+          <Plate status={item.status} className={styles.plate} />
           <span className={styles.text}>
             <span className={styles.name}>{item.name}</span>
             <span className={styles.hint}>{skipped ? 'Пропущено' : item.hint}</span>
@@ -154,59 +155,5 @@ function WeightField({ item }: { item: WorkoutExercise }) {
           (item.lastWeightKg !== null && `в прошлый раз: ${formatWeight(item.lastWeightKg)}`)}
       </p>
     </div>
-  );
-}
-
-const plates: Record<ExerciseStatus, ReactNode> = {
-  pending: (
-    <>
-      <circle cx="18" cy="18" r="16.75" fill="none" stroke="var(--outline)" strokeWidth="2.5" />
-      <circle cx="18" cy="18" r="4" fill="none" stroke="var(--outline)" strokeWidth="2" />
-    </>
-  ),
-  done: (
-    <>
-      <circle cx="18" cy="18" r="18" fill="var(--day)" />
-      <circle
-        cx="18"
-        cy="18"
-        r="13.5"
-        fill="none"
-        stroke="var(--on-day)"
-        strokeOpacity=".3"
-        strokeWidth="1.5"
-      />
-      <path
-        d="m12 18.5 4.2 4.2 8-8.6"
-        fill="none"
-        stroke="var(--on-day)"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </>
-  ),
-  skipped: (
-    <>
-      <circle
-        cx="18"
-        cy="18"
-        r="16.75"
-        fill="none"
-        stroke="var(--outline)"
-        strokeWidth="2.5"
-        strokeDasharray="5 4.56"
-      />
-      <path d="M12 18h12" fill="none" stroke="var(--muted)" strokeWidth="3" strokeLinecap="round" />
-    </>
-  ),
-};
-
-/** A weight plate that shows the state of the exercise. */
-function Plate({ status }: { status: ExerciseStatus }) {
-  return (
-    <svg className={styles.plate} viewBox="0 0 36 36" aria-hidden="true">
-      {plates[status]}
-    </svg>
   );
 }

@@ -92,3 +92,39 @@ export const mondayWorkout: Workout = {
     },
   ],
 };
+
+/** A finished workout: one exercise done with a weight, one replaced, one skipped. */
+export const finishedWorkout: Workout = {
+  ...mondayWorkout,
+  id: id(60),
+  dayName: 'Пятница',
+  dayColor: 'violet',
+  dayCover: 'cable',
+  date: '2026-12-11',
+  startedAt: '2026-12-11T17:00:00.000Z',
+  finishedAt: '2026-12-11T18:12:30.000Z',
+  note: 'Плечо немного тянуло, в Смите снизил вес.',
+  exercises: [
+    { ...mondayWorkout.exercises[0]!, id: id(61), status: 'done', weightKg: 80 },
+    {
+      ...mondayWorkout.exercises[1]!,
+      id: id(62),
+      name: dumbbellPress.name,
+      replacedName: pulldown.name,
+      exercise: dumbbellPress,
+      status: 'done',
+      weightKg: 24,
+    },
+    {
+      id: id(63),
+      name: plank.name,
+      hint: '3 × 60 с',
+      restSeconds: 60,
+      status: 'skipped',
+      weightKg: null,
+      lastWeightKg: null,
+      replacedName: null,
+      exercise: plank,
+    },
+  ],
+};

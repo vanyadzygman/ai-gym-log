@@ -1,0 +1,71 @@
+@use '../../styles/mixins' as *;
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 4px 20px 14px;
+  font-size: 15px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  li::before {
+    content: '';
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--day);
+  }
+}
+
+.nothing {
+  padding: 4px 20px;
+  color: var(--muted);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 8px 8px;
+  padding: 14px 4px 14px 14px;
+  border-radius: var(--radius-l);
+  background: var(--raised);
+}
+
+.thumb {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: var(--radius-s);
+}
+
+.text {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+}
+
+.title {
+  @include display(28px);
+
+  overflow-wrap: anywhere;
+}
+
+.subtitle {
+  margin-top: 2px;
+  color: var(--muted);
+}
+
+.arrow {
+  @include tap-target;
+
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--muted);
+}

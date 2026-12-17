@@ -29,4 +29,8 @@
   place-items: center;
   flex: none;
   color: var(--muted);
+
+  &:disabled {
+    opacity: 0.35;
+  }
 }

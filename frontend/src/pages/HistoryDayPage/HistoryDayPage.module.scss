@@ -1,0 +1,63 @@
+@use '../../styles/mixins' as *;
+
+.facts {
+  padding: 2px 20px 10px;
+  color: var(--muted);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 54px;
+  padding: 5px 24px 5px 20px;
+}
+
+.plate {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.hint {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.hidden {
+  @include visually-hidden;
+}
+
+.weight {
+  @include display(24px, 750);
+
+  flex: none;
+}
+
+.note {
+  margin: 10px 8px 8px;
+  padding: 14px 16px 16px;
+  border-radius: var(--radius-l);
+  background: var(--raised);
+  overflow-wrap: anywhere;
+
+  h2 {
+    margin-bottom: 4px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+}

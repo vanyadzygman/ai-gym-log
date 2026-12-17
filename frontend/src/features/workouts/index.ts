@@ -1,3 +1,4 @@
+export * from './Plate';
 export * from './queries';
 export * from './replacements';
 export * from './RestTimer';

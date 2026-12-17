@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Icon, type IconName } from '../Icon';
 import styles from './PageHeader.module.scss';
@@ -38,5 +38,19 @@ export function SettingsLink() {
     <Link to="/settings" className={styles.action} aria-label="Настройки">
       <Icon name="settings" />
     </Link>
+  );
+}
+
+interface HeaderButtonProps extends Omit<ComponentProps<'button'>, 'children'> {
+  label: string;
+  icon: IconName;
+}
+
+/** An icon button on the right side of the header. */
+export function HeaderButton({ label, icon, ...props }: HeaderButtonProps) {
+  return (
+    <button type="button" className={styles.action} aria-label={label} {...props}>
+      <Icon name={icon} size={26} />
+    </button>
   );
 }

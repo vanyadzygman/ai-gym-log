@@ -1,5 +1,6 @@
 import {
   currentWorkoutSchema,
+  monthHistorySchema,
   nextWorkoutSchema,
   workoutSchema,
   type UpdateWorkoutExercise,
@@ -13,6 +14,11 @@ const workout = (method: string, path: string, body?: unknown) =>
 export const getCurrentWorkout = async () =>
   (await request(currentWorkoutSchema, 'GET', '/workouts/current')).workout;
 export const getNextWorkout = () => request(nextWorkoutSchema, 'GET', '/workouts/next');
+
+/** Finished workouts of a month, `2026-12`. */
+export const getMonth = (month: string) =>
+  request(monthHistorySchema, 'GET', `/workouts?month=${month}`);
+export const getWorkout = (id: string) => workout('GET', `/${id}`);
 
 export const startWorkout = (dayId: string, date: string) => workout('POST', '', { dayId, date });
 export const updateNote = (id: string, note: string) => workout('PATCH', `/${id}`, { note });
