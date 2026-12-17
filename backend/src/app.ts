@@ -11,6 +11,8 @@ import { authRoutes } from './modules/auth/auth.routes';
 import { exerciseRoutes } from './modules/exercises/exercises.routes';
 import { healthRoutes } from './modules/health/health.routes';
 import { programRoutes } from './modules/program/program.routes';
+import { settingsRoutes } from './modules/settings/settings.routes';
+import { statsRoutes } from './modules/stats/stats.routes';
 import { workoutRoutes } from './modules/workouts/workouts.routes';
 import { registerAuth, requireUser } from './plugins/auth';
 import { registerErrorHandler } from './plugins/error-handler';
@@ -52,6 +54,8 @@ export function buildApp(env: Env) {
         exerciseRoutes(user);
         programRoutes(user);
         workoutRoutes(user);
+        statsRoutes(user);
+        settingsRoutes(user);
         userDone();
       });
       done();

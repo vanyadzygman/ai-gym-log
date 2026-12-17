@@ -61,3 +61,23 @@ export const updateWorkoutExerciseSchema = z
   .partial();
 
 export const replaceWorkoutExerciseSchema = z.object({ exerciseId: z.uuid() });
+
+/** A month of the calendar, for example `2026-12`. */
+export const monthSchema = z
+  .string()
+  .regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Месяц в формате ГГГГ-ММ, например 2026-12');
+
+export const historyQuerySchema = z.object({ month: monthSchema });
+
+/** A finished workout in the calendar: what day it was and how much of it was done. */
+export const workoutSummarySchema = z.object({
+  id: z.uuid(),
+  dayName: z.string(),
+  dayColor: dayColorSchema,
+  dayCover: dayCoverSchema,
+  date: localDateSchema,
+  done: z.number().int(),
+  total: z.number().int(),
+});
+
+export const monthHistorySchema = z.array(workoutSummarySchema);

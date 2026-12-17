@@ -65,7 +65,7 @@ async function toWorkout(prisma: PrismaClient, userId: string, session: Session)
   };
 }
 
-async function getWorkout(prisma: PrismaClient, userId: string, id: string) {
+export async function getWorkout(prisma: PrismaClient, userId: string, id: string) {
   const session = await prisma.workoutSession.findFirst({
     where: { id, userId },
     select: workoutFields,
@@ -87,6 +87,32 @@ async function findWorkoutExercise(prisma: PrismaClient, userId: string, id: str
   const item = await prisma.sessionExercise.findFirst({ where: { id, session: { userId } } });
   if (!item) throw notFound('Упражнение не найдено в тренировке');
   return item;
+}
+
+/** Finished workouts of a month for the calendar, in the order they were done. */
+export async function listMonth(prisma: PrismaClient, userId: string, month: string) {
+  const from = new Date(`${month}-01`);
+  const to = new Date(from);
+  to.setUTCMonth(to.getUTCMonth() + 1);
+
+  const sessions = await prisma.workoutSession.findMany({
+    where: { userId, ...finished, date: { gte: from, lt: to } },
+    orderBy: [{ date: 'asc' }, { finishedAt: 'asc' }],
+    select: {
+      id: true,
+      dayName: true,
+      dayColor: true,
+      dayCover: true,
+      date: true,
+      exercises: { select: { status: true } },
+    },
+  });
+  return sessions.map(({ exercises, date, ...session }) => ({
+    ...session,
+    date: toLocalDate(date),
+    done: exercises.filter(({ status }) => status === 'done').length,
+    total: exercises.length,
+  }));
 }
 
 export async function getCurrentWorkout(prisma: PrismaClient, userId: string) {

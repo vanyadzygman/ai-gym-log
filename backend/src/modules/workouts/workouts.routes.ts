@@ -1,6 +1,8 @@
 import {
   currentWorkoutSchema,
   finishWorkoutSchema,
+  historyQuerySchema,
+  monthHistorySchema,
   nextWorkoutSchema,
   replaceWorkoutExerciseSchema,
   startWorkoutSchema,
@@ -15,6 +17,8 @@ import {
   finishWorkout,
   getCurrentWorkout,
   getNextWorkout,
+  getWorkout,
+  listMonth,
   replaceWorkoutExercise,
   startWorkout,
   updateNote,
@@ -35,6 +39,16 @@ export function workoutRoutes(app: App) {
 
   app.get('/workouts/next', { schema: { response: { 200: nextWorkoutSchema } } }, (request) =>
     getNextWorkout(app.prisma, request.user.sub),
+  );
+
+  app.get(
+    '/workouts',
+    { schema: { querystring: historyQuerySchema, response: { 200: monthHistorySchema } } },
+    (request) => listMonth(app.prisma, request.user.sub, request.query.month),
+  );
+
+  app.get('/workouts/:id', { schema: { params, response } }, (request) =>
+    getWorkout(app.prisma, request.user.sub, request.params.id),
   );
 
   app.post(

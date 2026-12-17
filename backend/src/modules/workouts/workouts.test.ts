@@ -1,4 +1,4 @@
-import type { Exercise, Workout, WorkoutDay } from '@gym-log/shared';
+import type { Exercise, Workout, WorkoutDay, WorkoutSummary } from '@gym-log/shared';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { App } from '../../app';
 import { createTestApp, registerTestUser } from '../../test/helpers';
@@ -33,7 +33,14 @@ async function signIn() {
     const response = await call('POST', '/workouts', { dayId, date });
     return response.body!;
   };
-  return { call, program, days, start };
+  const finishOn = async (date: string, dayId = days[0]!.id) => {
+    const workout = await start(dayId, date);
+    await call('POST', `/workouts/${workout.id}/finish`, { date });
+    return workout;
+  };
+  const month = async (value: string) =>
+    (await app.inject({ url: `/api/workouts?month=${value}`, cookies })).json<WorkoutSummary[]>();
+  return { call, program, days, start, finishOn, month };
 }
 
 describe('starting a workout', () => {
@@ -216,6 +223,59 @@ describe('finishing a workout', () => {
   });
 });
 
+describe('history', () => {
+  it('lists finished workouts of the month with what was done', async () => {
+    const { call, days, start, finishOn, month } = await signIn();
+    await finishOn('2026-11-30');
+    const wednesday = await start(days[1]!.id, '2026-12-01');
+    await call('PATCH', `/workouts/exercises/${wednesday.exercises[0]!.id}`, { status: 'done' });
+    await call('PATCH', `/workouts/exercises/${wednesday.exercises[1]!.id}`, { status: 'skipped' });
+    await call('POST', `/workouts/${wednesday.id}/finish`, { date: '2026-12-01' });
+    await finishOn('2026-12-31');
+    await finishOn('2027-01-01');
+    await start(days[0]!.id, '2026-12-18');
+
+    const december = await month('2026-12');
+    expect(december.map(({ date }) => date)).toEqual(['2026-12-01', '2026-12-31']);
+    expect(december[0]).toEqual({
+      id: wednesday.id,
+      dayName: 'Среда',
+      dayColor: days[1]!.color,
+      dayCover: days[1]!.cover,
+      date: '2026-12-01',
+      done: 1,
+      total: days[1]!.exercises.length,
+    });
+    expect(await month('2026-11')).toHaveLength(1);
+    expect(await month('2027-02')).toEqual([]);
+  });
+
+  it('opens one workout with marks, weights and the note', async () => {
+    const { call, start } = await signIn();
+    const workout = await start(undefined, '2026-12-11');
+    await call('PATCH', `/workouts/exercises/${workout.exercises[0]!.id}`, {
+      status: 'done',
+      weightKg: 80,
+    });
+    await call('PATCH', `/workouts/${workout.id}`, { note: 'Плечо немного тянуло' });
+    await call('POST', `/workouts/${workout.id}/finish`, { date: '2026-12-11' });
+
+    const opened = await call('GET', `/workouts/${workout.id}`);
+    expect(opened.status).toBe(200);
+    expect(opened.body).toMatchObject({ date: '2026-12-11', note: 'Плечо немного тянуло' });
+    expect(opened.body?.exercises[0]).toMatchObject({ status: 'done', weightKg: 80 });
+    expect(opened.body?.finishedAt).not.toBeNull();
+  });
+
+  it('rejects a wrong month', async () => {
+    const { call } = await signIn();
+    for (const month of ['2026-13', '2026-1', 'december']) {
+      expect((await call('GET', `/workouts?month=${month}`)).status).toBe(400);
+    }
+    expect((await call('GET', '/workouts')).status).toBe(400);
+  });
+});
+
 describe('another user', () => {
   it('cannot see or change the workout', async () => {
     const owner = await signIn();
@@ -232,11 +292,19 @@ describe('another user', () => {
     ).toBe(404);
     expect((await stranger.call('DELETE', `/workouts/${workout.id}`)).status).toBe(404);
     expect((await stranger.call('GET', '/workouts/current')).body).toEqual({ workout: null });
+    expect((await stranger.call('GET', `/workouts/${workout.id}`)).status).toBe(404);
 
     const started = await stranger.call('POST', '/workouts', {
       dayId: owner.days[0]!.id,
       date: '2026-12-17',
     });
     expect(started.status).toBe(404);
+  });
+
+  it('does not see finished workouts in the calendar', async () => {
+    const owner = await signIn();
+    await owner.finishOn('2026-12-17');
+    const stranger = await signIn();
+    expect(await stranger.month('2026-12')).toEqual([]);
   });
 });

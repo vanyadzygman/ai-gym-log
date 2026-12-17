@@ -4,5 +4,7 @@ export * from './schemas/error';
 export * from './schemas/exercises';
 export * from './schemas/health';
 export * from './schemas/program';
+export * from './schemas/settings';
+export * from './schemas/stats';
 export * from './schemas/workouts';
 export type * from './types';

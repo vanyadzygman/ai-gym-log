@@ -5,7 +5,7 @@ import { AppError } from '../../lib/app-error';
 import type { PrismaClient } from '../../lib/prisma';
 import { createStarterProgram } from '../program/program.service';
 
-const publicFields = { id: true, email: true, theme: true, weeklyGoal: true } as const;
+export const publicFields = { id: true, email: true, theme: true, weeklyGoal: true } as const;
 
 export async function registerUser(prisma: PrismaClient, { email, password }: Credentials) {
   const passwordHash = await hash(password);
