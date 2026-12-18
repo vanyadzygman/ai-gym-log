@@ -23,7 +23,7 @@ export function PageHeader({
   return (
     <header className={styles.header}>
       {backTo && (
-        <Link to={backTo} className={styles.action} aria-label={back.label}>
+        <Link to={backTo} className={styles.action} aria-label={back.label} viewTransition>
           <Icon name={back.icon} size={26} />
         </Link>
       )}
@@ -35,7 +35,7 @@ export function PageHeader({
 
 export function SettingsLink() {
   return (
-    <Link to="/settings" className={styles.action} aria-label="Настройки">
+    <Link to="/settings" className={styles.action} aria-label="Настройки" viewTransition>
       <Icon name="settings" />
     </Link>
   );

@@ -67,37 +67,41 @@ export function WorkoutExerciseItem({
       </div>
 
       {open && (
-        <div id={bodyId} className={styles.body}>
-          {item.replacedName && (
-            <p className={styles.replaced}>Замена на сегодня, по программе: {item.replacedName}</p>
-          )}
-          <div className={styles.details}>
-            <WeightField key={item.exercise.id} item={item} />
-            <ExerciseFigure exercise={item.exercise} className={styles.figure} />
+        <div id={bodyId} className={styles.reveal}>
+          <div className={styles.body}>
+            {item.replacedName && (
+              <p className={styles.replaced}>
+                Замена на сегодня, по программе: {item.replacedName}
+              </p>
+            )}
+            <div className={styles.details}>
+              <WeightField key={item.exercise.id} item={item} />
+              <ExerciseFigure exercise={item.exercise} className={styles.figure} />
+            </div>
+            <div className={styles.actions}>
+              <Button variant="day" className={styles.rest} onClick={rest}>
+                <Icon name="clock" />
+                Отдых {formatRest(item.restSeconds)}
+              </Button>
+              <Button onClick={onReplace}>
+                <Icon name="swap" />
+                Заменить
+              </Button>
+              <Button
+                onClick={() =>
+                  update.mutate({ id: item.id, status: skipped ? 'pending' : 'skipped' })
+                }
+              >
+                <Icon name={skipped ? 'undo' : 'skip'} />
+                {skipped ? 'Вернуть' : 'Пропустить'}
+              </Button>
+            </div>
+            {update.error && (
+              <p role="alert" className={styles.error}>
+                {update.error.message}
+              </p>
+            )}
           </div>
-          <div className={styles.actions}>
-            <Button variant="day" className={styles.rest} onClick={rest}>
-              <Icon name="clock" />
-              Отдых {formatRest(item.restSeconds)}
-            </Button>
-            <Button onClick={onReplace}>
-              <Icon name="swap" />
-              Заменить
-            </Button>
-            <Button
-              onClick={() =>
-                update.mutate({ id: item.id, status: skipped ? 'pending' : 'skipped' })
-              }
-            >
-              <Icon name={skipped ? 'undo' : 'skip'} />
-              {skipped ? 'Вернуть' : 'Пропустить'}
-            </Button>
-          </div>
-          {update.error && (
-            <p role="alert" className={styles.error}>
-              {update.error.message}
-            </p>
-          )}
         </div>
       )}
     </li>

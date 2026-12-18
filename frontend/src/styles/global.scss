@@ -22,3 +22,35 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+// Screens change with a short fade, the new one rises a little (links with `viewTransition`).
+// Elements with their own `view-transition-name`, like the bottom navigation, stay in place.
+::view-transition-old(root) {
+  animation: 120ms ease-in both screen-out;
+}
+
+::view-transition-new(root) {
+  animation: 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both screen-in;
+}
+
+@keyframes screen-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+// The rule above for `*` does not reach the pseudo-elements of view transitions.
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

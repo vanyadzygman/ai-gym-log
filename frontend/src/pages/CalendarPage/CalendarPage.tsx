@@ -95,6 +95,7 @@ function Month({ month, workouts, loading, today, selected, onSelect }: MonthPro
         <Link
           key={workout.id}
           to={`/calendar/${workout.id}`}
+          viewTransition
           className={styles.summary}
           style={dayStyle(workout.dayColor)}
         >

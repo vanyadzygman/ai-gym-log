@@ -35,7 +35,7 @@ export function ListRow({ title, subtitle, leading, trailing, to, onClick }: Lis
     <div className={styles.row}>
       {leading}
       {to && (
-        <Link to={to} className={styles.link}>
+        <Link to={to} className={styles.link} viewTransition>
           {text}
           {arrow}
         </Link>

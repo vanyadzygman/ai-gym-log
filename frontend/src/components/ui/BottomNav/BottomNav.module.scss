@@ -5,6 +5,8 @@
 
   display: flex;
   padding: 0 4px env(safe-area-inset-bottom);
+  // Stays in place while screens change.
+  view-transition-name: bottom-nav;
   background: var(--nav);
 }
 

@@ -1,0 +1,85 @@
+.plate {
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ring,
+.hole {
+  stroke: var(--outline);
+  transition: opacity 150ms;
+}
+
+.ring {
+  stroke-width: 2.5;
+}
+
+.hole {
+  stroke-width: 2;
+}
+
+.dash {
+  stroke: var(--muted);
+  stroke-width: 3;
+  opacity: 0;
+  transition: opacity 150ms;
+}
+
+// The coloured plate pops in with a slight overshoot.
+.disc {
+  fill: var(--day);
+  opacity: 0;
+  transform: scale(0.4);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 260ms cubic-bezier(0.3, 1.6, 0.6, 1),
+    opacity 120ms;
+}
+
+.groove {
+  fill: none;
+  stroke: var(--on-day);
+  stroke-opacity: 0.3;
+  stroke-width: 1.5;
+}
+
+// The check is drawn after the plate appears.
+.check {
+  stroke: var(--on-day);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 200ms ease-out 90ms;
+}
+
+.done {
+  .ring,
+  .hole {
+    opacity: 0;
+  }
+
+  .disc {
+    opacity: 1;
+    transform: none;
+  }
+
+  .check {
+    stroke-dashoffset: 0;
+  }
+}
+
+.skipped {
+  .ring {
+    stroke-dasharray: 5 4.56;
+  }
+
+  .hole {
+    opacity: 0;
+  }
+
+  .dash {
+    opacity: 1;
+  }
+}

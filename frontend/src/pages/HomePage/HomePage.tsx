@@ -70,7 +70,7 @@ function CurrentWorkout({ workout }: { workout: Workout }) {
         <p>
           Выполнено {done} из {workout.exercises.length}
         </p>
-        <Link to="/workout" className={styles.action}>
+        <Link to="/workout" className={styles.action} viewTransition>
           Продолжить
         </Link>
       </div>
@@ -111,7 +111,11 @@ function NextWorkoutCard({ days, next }: { days: WorkoutDay[]; next: NextWorkout
               variant="ink"
               wide
               disabled={start.isPending}
-              onClick={() => start.mutate(day.id, { onSuccess: () => void navigate('/workout') })}
+              onClick={() =>
+                start.mutate(day.id, {
+                  onSuccess: () => void navigate('/workout', { viewTransition: true }),
+                })
+              }
             >
               Начать
             </Button>

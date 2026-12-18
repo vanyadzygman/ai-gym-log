@@ -28,6 +28,7 @@ export function BottomNav() {
           key={to}
           to={to}
           end={to === '/'}
+          viewTransition
           className={({ isActive }) =>
             isActive || (nested && pathname.startsWith(nested))
               ? `${styles.item} ${styles.active}`

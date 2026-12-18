@@ -15,6 +15,17 @@
   padding: 8px 20px calc(env(safe-area-inset-bottom) + 10px);
   background: var(--panel);
   color: var(--panel-text);
+  // `transform`, not `translate`: the mixin centres the panel with `translate`.
+  animation: rise 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition:
+    background-color 200ms,
+    color 200ms;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
 }
 
 // The end of rest is seen as well as heard: the panel takes the colour of the day and blinks.

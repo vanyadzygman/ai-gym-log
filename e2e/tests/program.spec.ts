@@ -21,11 +21,16 @@ test('the owner edits a day of the program and the changes stay after reload', a
   const exercises = page.getByRole('list', { name: /Упражнения дня/ });
   await expect(exercises.getByRole('listitem')).toHaveCount(9);
 
-  // move the first exercise one place down with the keyboard
+  // move the first exercise one place down with the keyboard; the list listens to the arrows
+  // a moment after the drag starts, so each step waits for what a screen reader would hear
+  const announcement = page.getByRole('status').filter({ hasText: /место/ });
   await page.getByRole('button', { name: 'Переместить: Жим штанги лёжа' }).focus();
   await page.keyboard.press('Space');
+  await expect(announcement).toHaveText('Новое место: 1');
   await page.keyboard.press('ArrowDown');
+  await expect(announcement).toHaveText('Новое место: 2');
   await page.keyboard.press('Space');
+  await expect(announcement).toHaveText('Перемещено на место 2');
 
   // change the rest of an exercise
   await page.getByRole('button', { name: 'Изменить: Планка' }).click();

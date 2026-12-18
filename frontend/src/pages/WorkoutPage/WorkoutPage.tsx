@@ -53,7 +53,12 @@ function WorkoutScreen({ workout }: { workout: Workout }) {
 
   const finishWorkout = () =>
     finish.mutate(workout.id, {
-      onSuccess: () => void navigate('/', { replace: true, state: { finished: workout.dayName } }),
+      onSuccess: () =>
+        void navigate('/', {
+          replace: true,
+          state: { finished: workout.dayName },
+          viewTransition: true,
+        }),
     });
 
   return (
