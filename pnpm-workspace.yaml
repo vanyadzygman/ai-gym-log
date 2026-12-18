@@ -9,3 +9,7 @@ onlyBuiltDependencies:
   - argon2
   - esbuild
   - prisma
+
+overrides:
+  # The native build of rollup (used by workbox-build) is blocked by Smart App Control on Windows.
+  rollup: npm:@rollup/wasm-node@^4.53.3

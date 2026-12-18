@@ -20,6 +20,7 @@
     "e2e:webkit": "playwright test --config e2e --project webkit",
     "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build",
     "mockups": "node docs/mockups/render.mjs",
+    "icons": "node frontend/scripts/icons.mjs",
     "prepare": "husky"
   },
   "lint-staged": {

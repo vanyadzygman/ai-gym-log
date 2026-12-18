@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- The logo on the app background. The plate stays inside the safe zone of maskable icons. -->
+  <rect width="512" height="512" fill="#262d31" />
+  <circle cx="256" cy="256" r="184" fill="#4ad6a4" />
+  <circle cx="256" cy="256" r="143" fill="none" stroke="#1c2225" stroke-opacity=".25" stroke-width="8" />
+  <path d="m193 262 45 45 86-94" fill="none" stroke="#1c2225" stroke-width="31" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

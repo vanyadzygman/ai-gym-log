@@ -34,6 +34,7 @@
 | `pnpm e2e`                                               | наскрізні тести в браузері                                                                              |
 | `pnpm format`                                            | форматує всі файли                                                                                      |
 | `pnpm --filter @gym-log/backend test`                    | тести одного пакета                                                                                     |
+| `pnpm icons`                                             | малює PNG-іконки застосунку з `frontend/public/icon.svg`; потрібен той самий Chromium, що й для макетів |
 | `pnpm mockups`                                           | перемальовує [макети](mockups/index.html); один раз перед цим — `pnpm exec playwright install chromium` |
 
 ## Змінні оточення
