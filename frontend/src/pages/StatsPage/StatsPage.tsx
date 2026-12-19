@@ -14,7 +14,7 @@ export function StatsPage() {
       <PageHeader title="Статистика">
         <SettingsLink />
       </PageHeader>
-      <QueryState query={query}>
+      <QueryState query={query} skeleton="card">
         {(stats) =>
           stats.total > 0 ? <Numbers stats={stats} /> : <Empty goal={stats.weeklyGoal} />
         }

@@ -1,13 +1,48 @@
+// Appears only if loading takes longer than a moment, so a fast answer does not flash.
 .skeleton {
   display: grid;
   gap: 12px;
   padding: 12px 20px;
+  animation: appear 1ms 250ms both;
 
   span {
-    height: 56px;
     border-radius: var(--radius-m);
     background: var(--raised);
     animation: pulse 1.2s ease-in-out infinite alternate;
+  }
+}
+
+.grid {
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.row {
+  height: 56px;
+
+  .grid & {
+    grid-column: 1 / -1;
+    margin-top: 12px;
+  }
+}
+
+.card {
+  height: 180px;
+  border-radius: var(--radius-l);
+}
+
+.cell {
+  aspect-ratio: 1;
+
+  // The calendar has round days.
+  .grid & {
+    border-radius: 50%;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
   }
 }
 

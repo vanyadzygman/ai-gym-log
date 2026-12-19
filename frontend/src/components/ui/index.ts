@@ -6,6 +6,7 @@ export * from './Icon';
 export * from './Input';
 export * from './ListRow';
 export * from './Modal';
+export * from './OfflineBanner';
 export * from './PageHeader';
 export * from './QueryState';
 export * from './SortableList';

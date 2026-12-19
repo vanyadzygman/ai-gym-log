@@ -96,13 +96,15 @@ export function WorkoutExerciseItem({
                 {skipped ? 'Вернуть' : 'Пропустить'}
               </Button>
             </div>
-            {update.error && (
-              <p role="alert" className={styles.error}>
-                {update.error.message}
-              </p>
-            )}
           </div>
         </div>
+      )}
+
+      {/* A mark is made with the card closed too, so its error is shown outside the card body. */}
+      {update.error && (
+        <p role="alert" className={styles.error}>
+          {update.error.message}
+        </p>
       )}
     </li>
   );

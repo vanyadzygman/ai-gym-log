@@ -1,0 +1,31 @@
+// Floats over the top of the screen, below the status bar of the phone.
+.slot {
+  position: fixed;
+  z-index: 30;
+  top: calc(env(safe-area-inset-top) + 8px);
+  left: 50%;
+  width: calc(100% - 32px);
+  max-width: calc(var(--column) - 32px);
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.banner {
+  padding: 10px 14px;
+  border-radius: var(--radius-m);
+  background: var(--text);
+  color: var(--base);
+  font-size: 15px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 25%);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: drop 200ms ease-out;
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}

@@ -35,7 +35,7 @@ export function CalendarPage() {
           onClick={() => show(addMonths(month, 1))}
         />
       </PageHeader>
-      <QueryState query={query}>
+      <QueryState query={query} skeleton="grid">
         {(workouts) => (
           <Month
             month={month}

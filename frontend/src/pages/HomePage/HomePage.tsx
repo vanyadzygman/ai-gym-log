@@ -40,14 +40,14 @@ export function HomePage() {
           Тренировка «{state.finished}» сохранена
         </p>
       )}
-      <QueryState query={current}>
+      <QueryState query={current} skeleton="card">
         {(workout) =>
           inProgress(workout) ? (
             <CurrentWorkout workout={workout} />
           ) : (
-            <QueryState query={program}>
+            <QueryState query={program} skeleton="card">
               {(days) => (
-                <QueryState query={next}>
+                <QueryState query={next} skeleton="card">
                   {(suggestion) => <NextWorkoutCard days={days} next={suggestion} />}
                 </QueryState>
               )}
