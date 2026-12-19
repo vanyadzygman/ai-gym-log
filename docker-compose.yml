@@ -33,6 +33,8 @@ services:
       AUTH_ATTEMPTS_PER_MINUTE: 1000
       # File events do not cross from a Windows or macOS host into the container.
       CHOKIDAR_USEPOLLING: 'true'
+      # Once a second: the default 100 ms kept a CPU core busy.
+      CHOKIDAR_INTERVAL: '1000'
     ports:
       - '127.0.0.1:${BACKEND_PORT:-3000}:3000'
     volumes:

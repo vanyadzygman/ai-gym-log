@@ -41,7 +41,12 @@ export default defineConfig({
     // One origin for pages and API, the same as in production.
     proxy: { '/api': process.env.API_PROXY_TARGET ?? 'http://127.0.0.1:3000' },
     // File events do not reach containers from a Windows host, so Docker turns polling on.
-    watch: { usePolling: process.env.WATCH_POLLING === 'true' },
+    // Once a second is enough for hot reload; the default 100 ms kept a CPU core busy.
+    watch: {
+      usePolling: process.env.WATCH_POLLING === 'true',
+      interval: 1000,
+      binaryInterval: 3000,
+    },
   },
   test: {
     environment: 'jsdom',
