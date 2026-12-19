@@ -13,6 +13,9 @@
 }
 
 .empty a {
+  // A finger needs 44 px: the padding grows the tap area, the margin keeps the text in place.
+  padding-block: 13px;
+  margin-block: -13px;
   color: var(--link);
   font-weight: 600;
 }
