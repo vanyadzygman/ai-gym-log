@@ -32,4 +32,4 @@ Claude не пам'ятає попередніх розмов, тому конт
 - [initial-prompt.md](initial-prompt.md) — стартовий промпт без змін
 - [prompts.md](prompts.md) — усі подальші вказівки замовника
 - [experiment-log.md](experiment-log.md) — щоденник за етапами
-- `experiment-report.md` — підсумковий звіт, з'явиться на етапі 8
+- [experiment-report.md](experiment-report.md) — підсумковий звіт

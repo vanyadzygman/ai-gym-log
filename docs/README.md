@@ -24,3 +24,4 @@
 - [ai/initial-prompt.md](ai/initial-prompt.md) — стартовий промпт без змін
 - [ai/prompts.md](ai/prompts.md) — подальші вказівки замовника
 - [ai/experiment-log.md](ai/experiment-log.md) — щоденник експерименту за етапами
+- [ai/experiment-report.md](ai/experiment-report.md) — підсумковий звіт

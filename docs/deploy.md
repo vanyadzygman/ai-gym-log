@@ -12,7 +12,7 @@
 
 ## 1. База в Neon
 
-1. Відкрийте [neon.com](https://neon.com), натисніть **Sign up** і увійдіть через GitHub.
+1. Відкрийте [neon.com](https://neon.com), натисніть **Sign up** і увійдіть через GitHub. Під час знайомства Neon поставить кілька запитань: назву організації лишіть запропоновану, на питання про додаткові сервіси оберіть **Just Postgres for now**, а замість підказки для AI — **Just give me the connection strings**.
 2. Створіть проєкт:
    - **Project name** — `gym-log`;
    - **Postgres version** — запропонована;
@@ -20,6 +20,8 @@
 3. На сторінці проєкту натисніть **Connect**. Відкриється вікно з рядком підключення, що починається з `postgresql://`.
 4. Увімкніть перемикач **Connection pooling** і скопіюйте рядок. Це `DATABASE_URL`: у його адресі є `-pooler`.
 5. Вимкніть **Connection pooling** і скопіюйте рядок ще раз. Це `DATABASE_URL_UNPOOLED`, без `-pooler`.
+
+Якщо перемикача немає, Neon показує один рядок, із `-pooler` в адресі. Це `DATABASE_URL`. Скопіюйте його ще раз і приберіть із копії `-pooler`: вийде `DATABASE_URL_UNPOOLED`.
 
 Обидва рядки містять пароль бази. Не надсилайте їх у чат і не додавайте в репозиторій: вони потрібні лише у Vercel.
 
@@ -36,11 +38,11 @@ node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
 ## 3. Проєкт у Vercel
 
 1. Відкрийте [vercel.com](https://vercel.com), натисніть **Sign Up**, оберіть тариф **Hobby** і **Continue with GitHub**.
-2. **Add New… → Project**, знайдіть `ai-gym-log` і натисніть **Import**. Якщо репозиторію немає в списку, натисніть **Adjust GitHub App Permissions** і дайте Vercel доступ до нього.
+2. Відкрийте [vercel.com/new](https://vercel.com/new) (або **Add New… → Project**; сторінку про підключення AI-агента можна пропустити), знайдіть `ai-gym-log` і натисніть **Import**. Якщо репозиторію немає в списку, натисніть **Adjust GitHub App Permissions** і дайте Vercel доступ до нього.
 3. На екрані налаштування:
    - **Project Name** — `ai-gym-log`. З нього складається адреса `ai-gym-log.vercel.app`; якщо вона зайнята, Vercel додасть до неї суфікс.
-   - **Framework Preset** — **Other**, **Root Directory** — `./`. Команди збірки чіпати не треба, їх задає `vercel.json`.
-   - Розгорніть **Environment Variables** і додайте чотири змінні:
+   - **Framework Preset** — **Other**, **Root Directory** — `./`. Vercel може сам запропонувати пресет **Services** із двома частинами, backend і frontend: замініть його на **Other**. Команди збірки чіпати не треба, їх задає `vercel.json`.
+   - Розгорніть **Environment Variables** і додайте чотири змінні. Можна вставити в поле **Key** одразу всі рядки виду `НАЗВА=значення`, і Vercel сам розкладе їх по полях.
 
 | Назва                          | Значення                                                             |
 | ------------------------------ | -------------------------------------------------------------------- |
