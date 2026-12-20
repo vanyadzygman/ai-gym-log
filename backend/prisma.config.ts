@@ -11,6 +11,7 @@ export default defineConfig({
     path: 'prisma/migrations',
     seed: 'tsx prisma/seed.ts',
   },
-  // "prisma generate" does not need a database, so a missing address is not an error here.
-  datasource: { url: process.env.DATABASE_URL ?? '' },
+  // Migrations need a direct connection: Neon's pooler (DATABASE_URL in production) cannot hold the
+  // lock they take. Locally there is one address for both. "prisma generate" needs none.
+  datasource: { url: process.env.DATABASE_URL_UNPOOLED ?? process.env.DATABASE_URL ?? '' },
 });
