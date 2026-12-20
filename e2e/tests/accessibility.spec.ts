@@ -2,16 +2,35 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { registerNewUser } from './helpers';
 
+/** Waits for fonts and for animations that end, so axe sees the screen a person looks at. */
+function settle(page: Page) {
+  return page.evaluate(async () => {
+    await document.fonts.ready;
+    const ending = document
+      .getAnimations()
+      .filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity);
+    await Promise.all(ending.map((animation) => animation.finished.catch(() => undefined)));
+  });
+}
+
 /** Checks the screen against WCAG 2.1 A and AA with axe: labels, roles, contrast and more. */
 async function expectAccessible(page: Page, screen: string) {
+  await settle(page);
   const { violations } = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze();
-  const found = violations.map(
-    ({ id, nodes }) => `${id}: ${nodes.map(({ target }) => target.join(' ')).join(', ')}`,
-  );
+  // A failure names the elements and, for contrast, the colours axe measured.
+  const found = violations.map(({ id, nodes }) => {
+    const shown = nodes
+      .slice(0, 3)
+      .map(({ target, any }) => `${target.join(' ')} ${JSON.stringify(any[0]?.data ?? null)}`);
+    return `${id} (${nodes.length}): ${shown.join(', ')}`;
+  });
   expect(found, `${screen}: ${found.join('; ')}`).toEqual([]);
 }
+
+// Fifteen screens with a workout in between take longer than the default 30 s on a slow runner.
+test.describe.configure({ timeout: 90_000 });
 
 // Without motion axe sees the final colours, not a fading screen.
 test.beforeEach(({ page }) => page.emulateMedia({ reducedMotion: 'reduce' }));
