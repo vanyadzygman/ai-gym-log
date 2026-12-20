@@ -15,7 +15,16 @@ describe('loadEnv', () => {
       PORT: 3000,
       LOG_LEVEL: 'info',
       AUTH_ATTEMPTS_PER_MINUTE: 10,
+      VERCEL: false,
     });
+  });
+
+  it('treats Vercel as production unless NODE_ENV says otherwise', () => {
+    expect(loadEnv({ ...required, VERCEL: '1' })).toMatchObject({
+      VERCEL: true,
+      NODE_ENV: 'production',
+    });
+    expect(loadEnv({ ...required, VERCEL: '1', NODE_ENV: 'test' }).NODE_ENV).toBe('test');
   });
 
   it('converts the port to a number', () => {

@@ -174,3 +174,10 @@ model SessionExercise {
   @@index([sessionId, position])
   @@index([exerciseId])
 }
+
+/// Sign-in and registration attempts from one address. Every instance of the server sees the same count.
+model RateLimit {
+  key     String   @id
+  count   Int
+  resetAt DateTime @db.Timestamptz
+}

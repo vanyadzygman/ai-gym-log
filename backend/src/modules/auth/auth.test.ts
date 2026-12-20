@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { App } from '../../app';
 import { createTestApp, registerTestUser, uniqueEmail } from '../../test/helpers';
@@ -96,16 +97,66 @@ describe('login', () => {
     expect(unknownEmail.json()).toEqual(wrongPassword.json());
   });
 
-  it('limits the number of attempts', async () => {
-    const strict = createTestApp({ AUTH_ATTEMPTS_PER_MINUTE: 2 });
-    const attempt = () => post('login', { email: uniqueEmail(), password: 'pass' }, strict);
+  describe('limit of attempts', () => {
+    // Counters live in the shared test database, so every test comes from addresses of its own.
+    const address = () => `10.${[0, 0, 0].map(() => Math.floor(Math.random() * 250)).join('.')}`;
+    const login = (from: App, options: { remoteAddress?: string; forwardedFor?: string } = {}) =>
+      from.inject({
+        method: 'POST',
+        url: '/api/auth/login',
+        payload: { email: uniqueEmail(), password: 'pass' },
+        remoteAddress: options.remoteAddress ?? address(),
+        headers: options.forwardedFor ? { 'x-forwarded-for': options.forwardedFor } : {},
+      });
 
-    expect((await attempt()).statusCode).toBe(401);
-    expect((await attempt()).statusCode).toBe(401);
-    const blocked = await attempt();
-    expect(blocked.statusCode).toBe(429);
-    expect(blocked.json()).toMatchObject({ error: { code: 'TOO_MANY_REQUESTS' } });
-    await strict.close();
+    it('blocks an address after too many attempts', async () => {
+      const strict = createTestApp({ AUTH_ATTEMPTS_PER_MINUTE: 2 });
+      const remoteAddress = address();
+
+      expect((await login(strict, { remoteAddress })).statusCode).toBe(401);
+      expect((await login(strict, { remoteAddress })).statusCode).toBe(401);
+      const blocked = await login(strict, { remoteAddress });
+      expect(blocked.statusCode).toBe(429);
+      expect(blocked.json()).toMatchObject({ error: { code: 'TOO_MANY_REQUESTS' } });
+      await strict.close();
+    });
+
+    it('counts attempts across instances of the server', async () => {
+      const first = createTestApp({ AUTH_ATTEMPTS_PER_MINUTE: 1 });
+      const second = createTestApp({ AUTH_ATTEMPTS_PER_MINUTE: 1 });
+      const remoteAddress = address();
+
+      expect((await login(first, { remoteAddress })).statusCode).toBe(401);
+      expect((await login(second, { remoteAddress })).statusCode).toBe(429);
+      await Promise.all([first.close(), second.close()]);
+    });
+
+    it('on Vercel counts the visitor from X-Forwarded-For', async () => {
+      const vercel = createTestApp({ AUTH_ATTEMPTS_PER_MINUTE: 1, VERCEL: true });
+      const proxy = address();
+      const [visitor, another] = [address(), address()];
+
+      expect(
+        (await login(vercel, { remoteAddress: proxy, forwardedFor: visitor })).statusCode,
+      ).toBe(401);
+      expect(
+        (await login(vercel, { remoteAddress: proxy, forwardedFor: another })).statusCode,
+      ).toBe(401);
+      expect(
+        (await login(vercel, { remoteAddress: proxy, forwardedFor: visitor })).statusCode,
+      ).toBe(429);
+      await vercel.close();
+    });
+
+    it('elsewhere ignores X-Forwarded-For, which anyone can send', async () => {
+      const local = createTestApp({ AUTH_ATTEMPTS_PER_MINUTE: 1 });
+      const remoteAddress = address();
+
+      await login(local, { remoteAddress, forwardedFor: randomUUID() });
+      const forged = await login(local, { remoteAddress, forwardedFor: address() });
+      expect(forged.statusCode).toBe(429);
+      await local.close();
+    });
   });
 });
 
