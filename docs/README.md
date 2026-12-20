@@ -16,6 +16,7 @@
 - [frontend.md](frontend.md) — структура фронтенду, токени, теми
 - [decisions.md](decisions.md) — журнал рішень
 - [git-workflow.md](git-workflow.md) — гілки, формат комітів, PR
+- [deploy.md](deploy.md) — деплой на Vercel і Neon покроково
 
 ## AI-розробка
 
@@ -23,5 +24,3 @@
 - [ai/initial-prompt.md](ai/initial-prompt.md) — стартовий промпт без змін
 - [ai/prompts.md](ai/prompts.md) — подальші вказівки замовника
 - [ai/experiment-log.md](ai/experiment-log.md) — щоденник експерименту за етапами
-
-Інструкція з деплою з'явиться на етапі 8, за [планом](plan.md).
