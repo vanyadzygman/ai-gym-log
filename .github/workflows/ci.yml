@@ -60,16 +60,25 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps webkit
 
       # The same environment as on a developer's computer, started from scratch.
       - run: docker compose up --build --detach --wait
-      - run: pnpm e2e:webkit
+
+      # WebKit runs in the official Playwright image of the installed version, not on the runner:
+      # the browser gets the same system libraries as in a local Docker run, whatever the runner
+      # has installed. The app is reached through the host network at 127.0.0.1:5173.
+      - name: pnpm e2e:webkit in the Playwright image
+        run: |
+          version=$(node -p "require('@playwright/test/package.json').version")
+          docker run --rm --init --ipc=host --network host -e CI \
+            --volume "$PWD:/work" --workdir /work \
+            "mcr.microsoft.com/playwright:v$version-noble" npm run e2e:webkit
 
       - if: failure()
         run: docker compose logs --tail 200
+      # Playwright writes the report next to package.json, with traces of the failed tests.
       - if: failure()
         uses: actions/upload-artifact@v7
         with:
           name: playwright-report
-          path: e2e/playwright-report
+          path: playwright-report

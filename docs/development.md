@@ -52,7 +52,7 @@
 ## Тести
 
 - **Модульні й інтеграційні** — Vitest, файли `*.test.ts(x)` лежать поруч із кодом. Тести API працюють зі справжньою базою `gymlog_test`, яку створюють самі; потрібен лише запущений Postgres (`docker compose up -d --wait postgres`, `check.sh` робить це сам). Тести фронтенду перевіряють те, що бачить користувач.
-- **Наскрізні (e2e)** — Playwright у `e2e/`, розмір екрана iPhone. `pnpm e2e` запускає їх у Chromium, `pnpm e2e:webkit` — у WebKit, рушії Safari; у CI працює WebKit. `accessibility.spec.ts` проходить усі екрани з axe й перевіряє доступність. Перед першим запуском: `pnpm exec playwright install chromium webkit`.
+- **Наскрізні (e2e)** — Playwright у `e2e/`, розмір екрана iPhone. `pnpm e2e` запускає їх у Chromium, `pnpm e2e:webkit` — у WebKit, рушії Safari. У CI працює WebKit в офіційному Docker-образі Playwright ([рішення 33](decisions.md)). `accessibility.spec.ts` проходить усі екрани з axe й перевіряє доступність. Перед першим запуском: `pnpm exec playwright install chromium webkit`.
 
 ## Git-хуки
 
