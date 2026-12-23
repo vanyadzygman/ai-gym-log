@@ -1,9 +1,13 @@
 import type { PrismaClient } from '../../lib/prisma';
 import { exerciseLibrary } from './exercise-library';
 
-/** Creates or updates system exercises. Safe to run on every deploy. */
+/**
+ * Creates or updates system exercises. Safe to run on every deploy, also after a failed one, so it
+ * needs no transaction: the build servers of Vercel are far from the database, and 48 queries in a
+ * row may not fit into the 5 seconds Prisma gives a transaction.
+ */
 export async function seedLibrary(prisma: PrismaClient) {
-  await prisma.$transaction(
+  await Promise.all(
     exerciseLibrary.map(({ slug, name, primary, secondary, equipment }) => {
       const data = {
         name,
