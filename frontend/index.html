@@ -10,6 +10,12 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="Gym Log" />
     <meta name="mobile-web-app-capable" content="yes" />
+    <script>
+      // Asks who is signed in while the code is still loading: after a pause the server needs a
+      // second or two to wake up. src/api/client.ts takes this answer. Not <link rel="preload">:
+      // Safari does not reuse it and asks twice.
+      window.earlySession = fetch('/api/auth/me').catch(() => undefined);
+    </script>
     <title>Gym Log</title>
     <script>
       // The theme saved by src/features/settings/theme.ts is applied before the first paint.

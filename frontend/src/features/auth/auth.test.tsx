@@ -63,6 +63,18 @@ describe('registration', () => {
 });
 
 describe('session', () => {
+  it('takes the answer index.html has asked for', async () => {
+    window.earlySession = Promise.resolve(new Response(JSON.stringify(testUser)));
+    renderApp('/', { 'GET /api/auth/me': guest });
+    expect(await screen.findByRole('navigation', { name: 'Разделы' })).toBeVisible();
+  });
+
+  it('asks again when index.html got no answer', async () => {
+    window.earlySession = Promise.resolve(undefined);
+    renderApp('/');
+    expect(await screen.findByRole('navigation', { name: 'Разделы' })).toBeVisible();
+  });
+
   it('signs out from settings', async () => {
     renderApp('/settings', { 'POST /api/auth/logout': [204] });
     expect(await screen.findByText(testUser.email)).toBeVisible();
