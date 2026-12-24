@@ -14,12 +14,14 @@ body {
   outline-offset: 2px;
 }
 
+// Transitions are off, not just very short: a short one on every element makes an inherited colour
+// reach nested elements one level per frame, so text keeps the old colour for a moment.
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
   }
 }
 
